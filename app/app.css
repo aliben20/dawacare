@@ -5916,3 +5916,224 @@ html[lang="ar"] .delivery-facts b {
     padding: 9px 10px;
   }
 }
+
+
+/* DAWACARE premium visual refinement — landing, authentication and compact footer */
+.home-hero {
+  isolation: isolate;
+  background:
+    linear-gradient(90deg, #f7f6f2 0%, #f7f6f2ed 42%, #f7f6f2a8 100%),
+    url("/images/categories/soins-visage.jpg") right 46% / 48% auto no-repeat,
+    #f7f6f2;
+}
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 48%;
+  pointer-events: none;
+  background: linear-gradient(90deg, #f7f6f2 0%, #f7f6f2a8 25%, #f7f6f255 100%);
+  z-index: 0;
+}
+.home-hero-art,
+.home-hero-copy {
+  z-index: 1;
+}
+.hero-image-frame {
+  border-radius: 3px;
+  box-shadow: 0 32px 75px -38px #064b387a, 0 8px 24px #20272012;
+}
+.hero-float {
+  box-shadow: 0 12px 34px #20272018;
+  border: 1px solid #e9e5d9;
+}
+
+/* Photo-led sign-in experience, using a bundled local DAWACARE image */
+.auth-shell {
+  background: #f7f6f2;
+}
+.auth-side {
+  background:
+    linear-gradient(135deg, #042e24e8 0%, #064b38c9 54%, #064b3880 100%),
+    url("/images/categories/soins-visage.jpg") center / cover no-repeat;
+  border-inline-end: 0;
+  color: #fff;
+}
+.auth-side .brand,
+.auth-side .brand small {
+  color: #fff;
+}
+.auth-side .brand-mark {
+  border-color: #c5a46d;
+  color: #e2c993;
+  background: #ffffff0d;
+}
+.auth-side .brand-gold {
+  color: #dfc18a;
+}
+.auth-side .eyebrow {
+  color: #e0c58f;
+}
+.auth-side h1 {
+  color: #fff;
+}
+.auth-side h1 em {
+  color: #e0c58f;
+}
+.auth-side p,
+.auth-side > .small.muted {
+  color: #e0e9e2;
+}
+.auth-side .auth-orbit,
+.auth-side .auth-orbit::after {
+  border-color: #ffffff30;
+}
+.auth-main {
+  background: #f7f6f2;
+  padding: 48px clamp(24px, 5vw, 76px);
+}
+.auth-card {
+  width: min(100%, 420px);
+  padding: clamp(26px, 3vw, 42px);
+  background: #fff;
+  border: 1px solid #e9e5da;
+  box-shadow: 0 24px 70px #183b2b12;
+}
+.auth-card .brand {
+  margin-bottom: 30px;
+}
+.auth-card .auth-footer-note {
+  border-top: 1px solid #eef0eb;
+  padding-top: 15px;
+  margin-top: 22px;
+}
+.auth-form .field input {
+  min-height: 46px;
+  border-color: #e4e8e1;
+  background: #fff;
+}
+.auth-form .field input:focus {
+  border-color: #8da999;
+  box-shadow: 0 0 0 3px #064b3810;
+  outline: 0;
+}
+.auth-form .button {
+  min-height: 46px;
+}
+.demo-divider {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0ea;
+}
+.demo-divider .button {
+  width: 100%;
+}
+
+/* Shorter, denser footer without removing useful links */
+.store-footer {
+  padding: 0 24px 16px;
+  background: #073d2f;
+}
+.footer-top {
+  width: min(1240px, 100%);
+  padding-block: 30px 24px;
+  grid-template-columns: 1.55fr 1fr 1fr 1fr 1.2fr;
+  gap: 24px;
+}
+.footer-top > div {
+  gap: 7px;
+  font-size: 10px;
+}
+.footer-top b {
+  margin-bottom: 3px;
+}
+.footer-brand p {
+  line-height: 1.5;
+}
+.store-footer .footer-legal {
+  line-height: 1.5;
+}
+.footer-trust {
+  gap: 6px 12px;
+}
+.footer-bottom {
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding-top: 13px;
+  margin-top: 0;
+  font-size: 9px;
+  border-color: #ffffff24;
+  color: #aebdb2;
+}
+@media (max-width: 900px) {
+  .home-hero {
+    background:
+      linear-gradient(90deg, #f7f6f2f5, #f7f6f2c9),
+      url("/images/categories/soins-visage.jpg") center / cover no-repeat,
+      #f7f6f2;
+  }
+  .home-hero::before {
+    display: none;
+  }
+  .footer-top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .auth-shell {
+    min-height: 100svh;
+    display: block;
+    padding: 22px 16px;
+    background:
+      linear-gradient(145deg, #043629d9, #064b38a8),
+      url("/images/categories/soins-visage.jpg") center / cover fixed no-repeat;
+  }
+  .auth-side {
+    display: none;
+  }
+  .auth-main {
+    min-height: calc(100svh - 44px);
+    padding: 16px 0;
+    background: transparent;
+    justify-content: center;
+  }
+  .auth-card {
+    width: min(100%, 440px);
+    padding: 28px 22px;
+    border-color: #ffffffc9;
+    box-shadow: 0 22px 60px #001c1438;
+  }
+  .auth-card .brand {
+    margin-bottom: 24px;
+  }
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 18px;
+    padding-block: 25px 20px;
+  }
+  .footer-top .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .store-footer {
+    padding-inline: 18px;
+  }
+}
+@media (max-width: 420px) {
+  .auth-shell {
+    padding: 12px;
+  }
+  .auth-main {
+    min-height: calc(100svh - 24px);
+  }
+  .auth-card {
+    padding: 24px 18px;
+  }
+  .footer-top {
+    gap: 20px 14px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 7px;
+  }
+}
