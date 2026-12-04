@@ -69,7 +69,7 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="dc-hero-visual">
-          <Image src={heroImage} alt={heroProduct ? localizeField(heroProduct, "name", locale) : "DAWACARE health and pharmacy products"} fill priority sizes="(max-width: 800px) 100vw, 55vw" />
+          <Image src={heroImage} alt="DAWACARE health and pharmacy products" fill priority sizes="(max-width: 800px) 100vw, 55vw" />
           <div className="dc-hero-visual-shade" />
           <div className="dc-hero-brand-note"><span>Your Health...</span><strong>Our Priority</strong><i /></div>
         </div>
