@@ -7,7 +7,6 @@ import {
 
 import { ProductCard } from "@/components/store/product-card";
 import { ProductRail } from "@/components/store/product-rail";
-import { formatDzd } from "@/lib/format";
 import { getDictionary } from "@/lib/i18n/server";
 import { getStorefrontCopy } from "@/lib/i18n/storefront";
 import { localizeField } from "@/lib/i18n/localize";
@@ -42,7 +41,6 @@ export default async function HomePage() {
   const categories = categoriesResult.status === "ok" ? categoriesResult.data.slice(0, 6) : [];
   const featured = featuredResult.status === "ok" ? featuredResult.data.products.slice(0, 8) : [];
   const newest = newResult.status === "ok" ? newResult.data.products.slice(0, 8) : [];
-  const heroProduct = featured[0] ?? newest[0] ?? null;
   // Use the bundled editorial pharmacy photograph for a consistent hero crop.
   // Product photography belongs in product cards, not as a full-bleed hero background.
   const heroImage = "/images/categories/medicaments.jpg";
