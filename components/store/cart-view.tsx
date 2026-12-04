@@ -1,0 +1,153 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { Minus, Pill, Plus, ShoppingBag, Trash2 } from "lucide-react";
+
+import { useCart } from "@/components/cart/cart-provider";
+import { formatDzd } from "@/lib/format";
+import type { Dictionary } from "@/lib/i18n/dictionary";
+import type { Locale } from "@/lib/types";
+
+export function CartView({ t, locale }: { t: Dictionary; locale: Locale }) {
+  const { items, hydrated, subtotal, count, updateQuantity, removeItem } = useCart();
+
+  if (!hydrated) {
+    return (
+      <div className="store-container">
+        <div className="catalog-state" role="status" aria-live="polite">
+          <p>{t.common.loading}</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (items.length === 0) {
+    return (
+      <div className="store-container">
+        <div className="empty-page">
+          <span className="empty-icon" aria-hidden="true">
+            <ShoppingBag size={24} />
+          </span>
+          <h1>{t.cart.emptyTitle}</h1>
+          <p>{t.cart.emptyBody}</p>
+          <Link href="/shop" className="button button-dark">
+            {t.cart.browse}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="store-container">
+      <div className="page-intro" style={{ paddingBottom: 0 }}>
+        <div className="eyebrow">
+          <span aria-hidden="true" /> {t.cart.title}
+        </div>
+        <h1>{t.cart.title}</h1>
+        <p>
+          {count} {t.cart.totalItems}
+        </p>
+      </div>
+
+      <div className="cart-shell">
+        <div className="cart-list">
+          {items.map((item) => (
+            <div className="cart-row" key={item.productId}>
+              <Link href={`/product/${item.slug}`} className="cart-thumb" tabIndex={-1}>
+                {item.imageUrl ? (
+                  <Image
+                    src={item.imageUrl}
+                    alt=""
+                    width={92}
+                    height={92}
+                    style={{ objectFit: "cover" }}
+                  />
+                ) : (
+                  <Pill size={24} strokeWidth={1.2} aria-hidden="true" />
+                )}
+              </Link>
+              <div>
+                <p className="cart-item-name">
+                  <Link href={`/product/${item.slug}`}>{item.name}</Link>
+                </p>
+                <span className="cart-item-price">{formatDzd(item.price, locale)}</span>
+                <div className="cart-item-controls">
+                  <div className="qty-control">
+                    <button
+                      type="button"
+                      aria-label={`${t.cart.quantity} −`}
+                      onClick={() => updateQuantity(item.productId, item.quantity - 1)}
+                    >
+                      <Minus size={13} />
+                    </button>
+                    <label className="sr-only" htmlFor={`qty-${item.productId}`}>
+                      {t.cart.quantity}
+                    </label>
+                    <input
+                      id={`qty-${item.productId}`}
+                      type="number"
+                      min={1}
+                      max={50}
+                      value={item.quantity}
+                      onChange={(event) =>
+                        updateQuantity(item.productId, Number(event.target.value) || 1)
+                      }
+                    />
+                    <button
+                      type="button"
+                      aria-label={`${t.cart.quantity} +`}
+                      onClick={() => updateQuantity(item.productId, item.quantity + 1)}
+                    >
+                      <Plus size={13} />
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    className="cart-remove text-link"
+                    onClick={() => removeItem(item.productId)}
+                  >
+                    <Trash2 size={12} aria-hidden="true" /> {t.cart.remove}
+                  </button>
+                </div>
+              </div>
+              <div>
+                <div className="cart-line-total">
+                  {formatDzd(item.price * item.quantity, locale)}
+                </div>
+                <div className="cart-remove" aria-hidden="true">
+                  {formatDzd(item.price, locale)} × {item.quantity}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <aside className="cart-summary" aria-labelledby="cart-summary-title">
+          <h2 id="cart-summary-title">{t.checkout.summary}</h2>
+          <div className="summary-row">
+            <span>{t.cart.subtotal}</span>
+            <span className="mono">{formatDzd(subtotal, locale)}</span>
+          </div>
+          <div className="summary-row total">
+            <span>{t.common.total}</span>
+            <strong>{formatDzd(subtotal, locale)}</strong>
+          </div>
+          <p className="cart-note">{t.cart.deliveryNote}</p>
+          <Link href="/checkout" className="button button-dark">
+            {t.cart.checkout}
+          </Link>
+          <Link
+            href="/shop"
+            className="text-link"
+            style={{ display: "inline-flex", marginTop: 13, fontSize: 11 }}
+          >
+            {t.cart.continue}
+          </Link>
+          <p className="cart-note">{t.cart.priceNote}</p>
+        </aside>
+      </div>
+    </div>
+  );
+}
