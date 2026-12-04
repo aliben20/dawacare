@@ -43,11 +43,9 @@ export default async function HomePage() {
   const featured = featuredResult.status === "ok" ? featuredResult.data.products.slice(0, 8) : [];
   const newest = newResult.status === "ok" ? newResult.data.products.slice(0, 8) : [];
   const heroProduct = featured[0] ?? newest[0] ?? null;
-  const safeProductImage = heroProduct?.image_url &&
-    heroProduct.image_url !== "image" &&
-    (heroProduct.image_url.startsWith("/") || heroProduct.image_url.startsWith("https://") || heroProduct.image_url.startsWith("http://"))
-      ? heroProduct.image_url
-      : "/images/categories/medicaments.jpg";
+  // Use the bundled editorial pharmacy photograph for a consistent hero crop.
+  // Product photography belongs in product cards, not as a full-bleed hero background.
+  const heroImage = "/images/categories/medicaments.jpg";
 
   const promoCards = [
     { title: copy.home.editorial1Title, body: copy.home.editorial1Body, href: "/category/soins-visage", image: "/images/categories/soins-visage.jpg", action: copy.home.editorial1Cta },
@@ -73,16 +71,9 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="dc-hero-visual">
-          <Image src={safeProductImage} alt={heroProduct ? localizeField(heroProduct, "name", locale) : "DAWACARE health and pharmacy products"} fill priority sizes="(max-width: 800px) 100vw, 55vw" />
+          <Image src={heroImage} alt={heroProduct ? localizeField(heroProduct, "name", locale) : "DAWACARE health and pharmacy products"} fill priority sizes="(max-width: 800px) 100vw, 55vw" />
           <div className="dc-hero-visual-shade" />
           <div className="dc-hero-brand-note"><span>Your Health...</span><strong>Our Priority</strong><i /></div>
-          {heroProduct ? (
-            <Link href={"/product/" + heroProduct.slug} className="dc-featured-float">
-              <small>{copy.home.featuredEyebrow}</small>
-              <b>{localizeField(heroProduct, "name", locale)}</b>
-              <strong>{formatDzd(heroProduct.price_dzd, locale)} <ArrowRight size={14} /></strong>
-            </Link>
-          ) : null}
         </div>
       </section>
 
@@ -118,7 +109,7 @@ export default async function HomePage() {
           <div className="dc-category-cards">
             {categories.map((category, index) => {
               const visual = categoryVisuals.find((item) => item.slug === category.slug) ?? categoryVisuals[index % categoryVisuals.length];
-              const image = category.image_url && category.image_url !== "image" ? category.image_url : visual.image;
+              const image = category.image_url && category.image_url !== "image" && category.image_url.startsWith("/") ? category.image_url : visual.image;
               return (
                 <Link href={"/category/" + category.slug} className="dc-category-card" key={category.id}>
                   <span className="dc-category-image"><Image src={image} alt="" fill sizes="(max-width: 700px) 45vw, 18vw" /></span>
