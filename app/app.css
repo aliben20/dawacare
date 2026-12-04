@@ -6426,3 +6426,16 @@ html[lang="ar"] .delivery-facts b {
     grid-column: auto;
   }
 }
+
+
+/* Footer layout correction: the outer footer must not constrain its inner grid */
+.store-footer {
+  display: block;
+  width: 100%;
+}
+.store-footer > .footer-top {
+  box-sizing: border-box;
+}
+.store-footer > .footer-bottom {
+  box-sizing: border-box;
+}
