@@ -1,7 +1,14 @@
 "use client";
 
 import { Check, ChevronDown, MapPin, Search, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore
+} from "react";
 
 import type { StorefrontCopy } from "@/lib/i18n/storefront";
 import type { Locale, Wilaya } from "@/lib/types";
@@ -17,20 +24,32 @@ export function LocationPicker({
   locale: Locale;
   copy: StorefrontCopy;
 }) {
-  const [selected, setSelected] = useState<number | null>(() => {
-    try {
-      const stored = Number(window.localStorage.getItem(WILAYA_STORAGE_KEY));
-      if (
-        Number.isFinite(stored) &&
-        wilayas.some((wilaya) => wilaya.code === stored)
-      ) {
-        return stored;
+  const [selected, setSelected] = useState<number | null>(null);
+  const synced = useSyncExternalStore(
+    useCallback(() => {
+      const onStorage = () => {};
+      window.addEventListener("storage", onStorage);
+      return () => window.removeEventListener("storage", onStorage);
+    }, []),
+    useCallback(() => {
+      try {
+        const stored = Number(window.localStorage.getItem(WILAYA_STORAGE_KEY));
+        if (
+          Number.isFinite(stored) &&
+          wilayas.some((wilaya) => wilaya.code === stored)
+        ) {
+          return stored;
+        }
+      } catch {
+        // Storage unavailable in private mode.
       }
-    } catch {
-      // Storage can be unavailable in private mode.
-    }
-    return null;
-  });
+      return null;
+    }, [wilayas]),
+    // Server snapshot: nothing is stored yet, so render the default.
+    () => null
+  );
+
+  const displaySelected = selected ?? synced;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -57,7 +76,7 @@ export function LocationPicker({
     );
   }, [query, wilayas]);
 
-  const selectedWilaya = wilayas.find((wilaya) => wilaya.code === selected);
+  const selectedWilaya = wilayas.find((wilaya) => wilaya.code === displaySelected);
   const selectedName = selectedWilaya
     ? locale === "ar"
       ? selectedWilaya.name_ar
