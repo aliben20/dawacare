@@ -6439,3 +6439,40 @@ html[lang="ar"] .delivery-facts b {
 .store-footer > .footer-bottom {
   box-sizing: border-box;
 }
+
+
+/* Final specificity override: beat .store-footer > div:not(.footer-bottom) */
+.store-footer > div.footer-top {
+  display: grid;
+  width: min(1240px, calc(100% - 48px));
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 24px;
+}
+.store-footer > div.footer-top > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+@media (max-width: 900px) {
+  .store-footer > div.footer-top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .store-footer > div.footer-top {
+    width: calc(100% - 36px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .store-footer > div.footer-top > .footer-brand,
+  .store-footer > div.footer-top > .footer-contact {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 420px) {
+  .store-footer > div.footer-top {
+    grid-template-columns: 1fr;
+  }
+}
