@@ -43,7 +43,7 @@ export default async function HomePage() {
   const newest = newResult.status === "ok" ? newResult.data.products.slice(0, 8) : [];
   // Use the bundled editorial pharmacy photograph for a consistent hero crop.
   // Product photography belongs in product cards, not as a full-bleed hero background.
-  const heroImage = "/images/categories/medicaments.jpg";
+  const heroImage = "/images/categories/complements.jpg";
 
   const promoCards = [
     { title: copy.home.editorial1Title, body: copy.home.editorial1Body, href: "/category/soins-visage", image: "/images/categories/soins-visage.jpg", action: copy.home.editorial1Cta },
