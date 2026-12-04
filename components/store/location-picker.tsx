@@ -17,20 +17,24 @@ export function LocationPicker({
   locale: Locale;
   copy: StorefrontCopy;
 }) {
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(() => {
+    try {
+      const stored = Number(window.localStorage.getItem(WILAYA_STORAGE_KEY));
+      if (
+        Number.isFinite(stored) &&
+        wilayas.some((wilaya) => wilaya.code === stored)
+      ) {
+        return stored;
+      }
+    } catch {
+      // Storage can be unavailable in private mode.
+    }
+    return null;
+  });
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    try {
-      const stored = Number(window.localStorage.getItem(WILAYA_STORAGE_KEY));
-      if (wilayas.some((wilaya) => wilaya.code === stored)) setSelected(stored);
-    } catch {
-      // Storage can be unavailable in private mode.
-    }
-  }, [wilayas]);
 
   useEffect(() => {
     const dialog = dialogRef.current;

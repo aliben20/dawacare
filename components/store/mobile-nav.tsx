@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight, Menu, Search, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { LocaleSwitcher } from "@/components/store/locale-switcher";
 import type { Dictionary } from "@/lib/i18n/dictionary";
@@ -34,12 +34,8 @@ export function MobileNav({
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
   return (
-    <>
+    <div key={pathname}>
       <button
         type="button"
         className="mobile-nav-toggle"
@@ -96,6 +92,6 @@ export function MobileNav({
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }
