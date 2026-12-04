@@ -29,7 +29,7 @@ export function ProductCard({
         aria-label={name}
         tabIndex={-1}
       >
-        {product.image_url ? (
+        {product.image_url && product.image_url !== "image" && (product.image_url.startsWith("/") || product.image_url.startsWith("https://") || product.image_url.startsWith("http://")) ? (
           <Image
             src={product.image_url}
             alt={product.image_alt || name}
