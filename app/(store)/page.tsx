@@ -43,13 +43,25 @@ export default async function HomePage() {
   const newest = newResult.status === "ok" ? newResult.data.products.slice(0, 8) : [];
   // Use the bundled editorial pharmacy photograph for a consistent hero crop.
   // Product photography belongs in product cards, not as a full-bleed hero background.
-  const heroImage = "/images/categories/medicaments.jpg";
+  const heroImage = "/images/categories/complements.jpg";
 
-  const promoCards = [
-    { title: copy.home.editorial1Title, body: copy.home.editorial1Body, href: "/category/soins-visage", image: "/images/categories/soins-visage.jpg", action: copy.home.editorial1Cta },
-    { title: copy.home.editorial2Title, body: copy.home.editorial2Body, href: "/category/bebe-maman", image: "/images/categories/bebe-maman.jpg", action: copy.home.editorial2Cta },
-    { title: copy.home.editorial3Title, body: copy.home.editorial3Body, href: "/category/hygiene", image: "/images/categories/hygiene.jpg", action: copy.home.editorial3Cta }
-  ];
+  const promoCards = locale === "fr"
+    ? [
+        { title: "Jusqu'à 30 % de réduction", body: "Sur une sélection de produits", href: "/shop?sort=offers", image: "/images/categories/medicaments.jpg", action: "Acheter" },
+        { title: "Livraison gratuite", body: "Partout en Algérie dès 3 000 DA", href: "/shop", image: "/images/categories/complements.jpg", action: "Découvrir" },
+        { title: "Produits 100 % authentiques", body: "Votre confiance est notre priorité", href: "/#dc-commitments", image: "/images/categories/materiel-medical.jpg", action: "Nos engagements" }
+      ]
+    : locale === "ar"
+      ? [
+          { title: "خصم يصل إلى 30٪", body: "على منتجات مختارة", href: "/shop?sort=offers", image: "/images/categories/medicaments.jpg", action: "تسوق الآن" },
+          { title: "توصيل مجاني", body: "في جميع أنحاء الجزائر ابتداءً من 3000 دج", href: "/shop", image: "/images/categories/complements.jpg", action: "اكتشف" },
+          { title: "منتجات أصلية 100٪", body: "ثقتكم أولويتنا", href: "/#dc-commitments", image: "/images/categories/materiel-medical.jpg", action: "التزاماتنا" }
+        ]
+      : [
+          { title: "Up to 30% Off", body: "On selected products", href: "/shop?sort=offers", image: "/images/categories/medicaments.jpg", action: "Shop now" },
+          { title: "Free Delivery Across Algeria", body: "On orders over 3,000 DA", href: "/shop", image: "/images/categories/complements.jpg", action: "Explore" },
+          { title: "100% Genuine Products", body: "Your trust is our priority", href: "/#dc-commitments", image: "/images/categories/materiel-medical.jpg", action: "Learn more" }
+      ];
 
   return (
     <main className="dc-home">
@@ -69,7 +81,7 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="dc-hero-visual">
-          <Image src={heroImage} alt="DAWACARE health and pharmacy products" fill priority sizes="(max-width: 800px) 100vw, 55vw" />
+          <Image src={heroImage} alt="DAWACARE pharmacy bottle, wellness leaves and health products" fill priority sizes="(max-width: 800px) 100vw, 55vw" />
           <div className="dc-hero-visual-shade" />
           <div className="dc-hero-brand-note"><span>Your Health...</span><strong>Our Priority</strong><i /></div>
         </div>
@@ -146,7 +158,7 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <section className="dc-assurance">
+      <section className="dc-assurance" id="dc-commitments">
         <div><ShieldCheck size={25} /><span><b>{copy.home.safety1Title}</b><small>{copy.home.safety1Body}</small></span></div>
         <div><Truck size={25} /><span><b>{copy.home.service2Title}</b><small>{copy.home.service2Body}</small></span></div>
         <div><HeartPulse size={25} /><span><b>{copy.home.service4Title}</b><small>{copy.home.service4Body}</small></span></div>

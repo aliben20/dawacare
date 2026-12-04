@@ -6322,3 +6322,55 @@ html[lang="ar"] .delivery-facts b {
     width: calc(100% - 28px);
   }
 }
+
+
+/* Exact promotional row proportions from the approved DAWACARE reference */
+.dc-home { width: 100%; max-width: none; }
+.dc-hero {
+  width: 100%;
+  max-width: none;
+  min-height: 390px;
+  padding-inline: max(6.2vw, calc((100vw - 1480px) / 2));
+}
+.dc-hero-visual {
+  height: 350px;
+  min-height: 350px;
+  max-height: 390px;
+  border-radius: 0 42px 0 42px;
+  overflow: hidden;
+  background: #edf0e8;
+}
+.dc-hero-visual > img { object-fit: cover; object-position: center; }
+.dc-category-bar,
+.dc-promo-grid,
+.dc-section,
+.dc-assurance {
+  width: min(1480px, calc(100% - 72px));
+}
+.dc-category-bar { margin: 14px auto 16px; }
+.dc-promo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 auto 34px;
+}
+.dc-promo-card {
+  min-height: 142px;
+  height: 142px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.dc-promo-card > img { object-fit: cover; }
+.dc-promo-copy { max-width: 72%; }
+.dc-promo-copy b { font-size: clamp(17px, 1.55vw, 24px); line-height: 1.08; }
+.dc-promo-copy > span { font-size: 13px; }
+@media (max-width: 760px) {
+  .dc-hero { min-height: 0; padding: 28px 20px; }
+  .dc-hero-visual { height: 250px; min-height: 250px; }
+  .dc-category-bar,
+  .dc-promo-grid,
+  .dc-section,
+  .dc-assurance { width: calc(100% - 28px); }
+  .dc-promo-grid { grid-template-columns: 1fr; gap: 10px; }
+  .dc-promo-card { height: 132px; min-height: 132px; }
+}
