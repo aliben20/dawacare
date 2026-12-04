@@ -6476,3 +6476,24 @@ html[lang="ar"] .delivery-facts b {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Footer columns flow from right to left; keep English content readable */
+.store-footer > div.footer-top {
+  direction: rtl;
+}
+.store-footer > div.footer-top > div {
+  direction: ltr;
+  text-align: left;
+}
+.store-footer > div.footer-top > .footer-brand,
+.store-footer > div.footer-top > .footer-contact {
+  align-items: flex-start;
+}
+.store-footer > div.footer-bottom {
+  direction: rtl;
+}
+.store-footer > div.footer-bottom > span {
+  direction: ltr;
+  text-align: left;
+}
