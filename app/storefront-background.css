@@ -1,0 +1,118 @@
+/* High-visibility premium page backgrounds for shop, delivery and contact. */
+.shop-page,
+.delivery-page,
+.contact-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: #f4f7f1;
+  background-image:
+    radial-gradient(circle at 10% 12%, rgba(197, 164, 109, .32) 0, rgba(197, 164, 109, .13) 18rem, transparent 34rem),
+    radial-gradient(circle at 92% 18%, rgba(6, 75, 56, .24) 0, rgba(6, 75, 56, .09) 23rem, transparent 40rem),
+    linear-gradient(145deg, #fdfcf7 0%, #edf4ed 52%, #faf8f0 100%) !important;
+}
+
+.shop-page::before,
+.delivery-page::before,
+.contact-page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 20px;
+  inset-inline-end: -115px;
+  width: 470px;
+  height: 470px;
+  border: 2px solid rgba(6, 75, 56, .16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 74px rgba(197, 164, 109, .08),
+    0 0 0 150px rgba(6, 75, 56, .05);
+  pointer-events: none;
+}
+
+.shop-page::after,
+.delivery-page::after,
+.contact-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 330px;
+  inset-inline-start: -75px;
+  width: 330px;
+  height: 165px;
+  border: 2px solid rgba(6, 75, 56, .2);
+  border-radius: 100% 0 100% 0;
+  transform: rotate(-20deg);
+  background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(6,75,56,.08));
+  box-shadow: 20px 24px 55px rgba(6,75,56,.09);
+  pointer-events: none;
+}
+
+.shop-page .page-intro,
+.delivery-page .page-intro,
+.contact-page .page-intro {
+  margin: 0;
+  padding-block: 82px 56px;
+  background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.42));
+}
+
+.shop-page .store-container,
+.delivery-page .store-container,
+.contact-page .store-container {
+  position: relative;
+  z-index: 1;
+}
+
+.shop-page .shop-filter-panel,
+.shop-page .shop-results,
+.delivery-page .delivery-page-main,
+.delivery-page .delivery-aside-card,
+.contact-page .contact-card,
+.contact-page .contact-note-card,
+.contact-page .contact-faq {
+  background: rgba(255, 255, 255, .94) !important;
+  border-color: rgba(6, 75, 56, .13) !important;
+  box-shadow: 0 22px 55px rgba(5, 47, 37, .11) !important;
+}
+
+.contact-page .contact-grid,
+.delivery-page .delivery-page-grid,
+.shop-page .shop-layout {
+  padding-block: 18px 70px;
+}
+
+@media (max-width: 720px) {
+  .shop-page,
+  .delivery-page,
+  .contact-page {
+    background-image:
+      radial-gradient(circle at 100% 8%, rgba(6,75,56,.18), transparent 18rem),
+      radial-gradient(circle at 0 30%, rgba(197,164,109,.22), transparent 17rem),
+      linear-gradient(160deg, #fdfcf7, #edf4ed 58%, #faf8f0) !important;
+  }
+
+  .shop-page::before,
+  .delivery-page::before,
+  .contact-page::before {
+    width: 250px;
+    height: 250px;
+    inset-inline-end: -120px;
+    box-shadow: 0 0 0 42px rgba(197,164,109,.07);
+  }
+
+  .shop-page::after,
+  .delivery-page::after,
+  .contact-page::after {
+    width: 210px;
+    height: 105px;
+    inset-inline-start: -85px;
+    opacity: .9;
+  }
+
+  .shop-page .page-intro,
+  .delivery-page .page-intro,
+  .contact-page .page-intro {
+    padding-block: 55px 40px;
+  }
+}
