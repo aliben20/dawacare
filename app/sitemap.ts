@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${siteUrl}/product/${encodeURIComponent(product.slug)}`,
       lastModified: product.created_at ? new Date(product.created_at) : now,
       changeFrequency: "weekly" as const,
-      priority: product.featured ? 0.8 : 0.6,
+      priority: product.is_featured ? 0.8 : 0.6,
       images: product.image_url ? [product.image_url] : undefined
     }))
   ];
