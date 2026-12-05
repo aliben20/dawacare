@@ -29,40 +29,44 @@ interface Props {
   demoMode?: boolean;
 }
 
-/** Algerian phone: starts with 05 / 06 / 07, 10 digits, spaces optional. */
-const DZ_PHONE = /^0[5-7][0-9 ]{7,9}[0-9]$/;
+type FieldKey = "recipientName" | "phone" | "addressLine" | "communeId";
+type FieldErrors = Partial<Record<FieldKey, string>>;
 
-const phoneCopy: Record<Locale, { hint: string; error: string }> = {
+/** Algerian mobile: 05 / 06 / 07 followed by 8 digits; spaces, dots and dashes allowed. */
+const DZ_MOBILE = /^0[5-7](?:[ .-]?\d){8}$/;
+/** Algerian landline: 0 + 2-digit area code + 6 digits. */
+const DZ_LANDLINE = /^0[1-4]\d(?:[ .-]?\d){6}$/;
+
+function isAlgerianPhone(value: string) {
+  const trimmed = value.trim().replace(/^\+213[ .-]?/, "0").replace(/^00213[ .-]?/, "0");
+  return DZ_MOBILE.test(trimmed) || DZ_LANDLINE.test(trimmed);
+}
+
+const fieldCopy: Record<
+  Locale,
+  { phoneHint: string; phone: string; name: string; address: string; commune: string }
+> = {
   fr: {
-    hint: "Numéro algérien, ex. 05 55 00 00 00",
-    error: "Entrez un numéro algérien valide, ex. 0555 00 00 00."
+    phoneHint: "Numéro algérien, ex. 05 55 00 00 00",
+    phone: "Entrez un numéro algérien valide, ex. 0555 00 00 00.",
+    name: "Le nom du destinataire est requis.",
+    address: "L’adresse est requise (5 caractères minimum).",
+    commune: "Choisissez une commune pour connaître les frais exacts."
   },
   ar: {
-    hint: "رقم جزائري، مثل: 05 55 00 00 00",
-    error: "أدخل رقمًا جزائريًا صحيحًا، مثل: 0555 00 00 00."
+    phoneHint: "رقم جزائري، مثل: 05 55 00 00 00",
+    phone: "أدخل رقمًا جزائريًا صحيحًا، مثل: 0555 00 00 00.",
+    name: "اسم المستلم مطلوب.",
+    address: "العنوان مطلوب (5 أحرف كحد أدنى).",
+    commune: "اختر البلدية لمعرفة رسوم التوصيل الدقيقة."
   },
   en: {
-    hint: "Algerian number, e.g. 05 55 00 00 00",
-    error: "Enter a valid Algerian number, e.g. 0555 00 00 00."
+    phoneHint: "Algerian number, e.g. 05 55 00 00 00",
+    phone: "Enter a valid Algerian number, e.g. 0555 00 00 00.",
+    name: "Recipient name is required.",
+    address: "Address is required (at least 5 characters).",
+    commune: "Select a commune to confirm the delivery fee."
   }
-};
-
-const nameCopy: Record<Locale, { error: string }> = {
-  fr: { error: "Nom du destinataire requis." },
-  ar: { error: "اسم المستلم مطلوب." },
-  en: { error: "Recipient name is required." }
-};
-
-const addressCopy: Record<Locale, { error: string }> = {
-  fr: { error: "Adresse requise (5 caractères minimum)." },
-  ar: { error: "العنوان مطلوب (5 أحرف كحد أدنى)." },
-  en: { error: "Address is required (at least 5 characters)." }
-};
-
-const communeCopy: Record<Locale, { error: string }> = {
-  fr: { error: "Choisissez une commune pour connaître les frais exacts." },
-  ar: { error: "اختر البلدية لمعرفة رسوم التوصيل الدقيقة." },
-  en: { error: "Select a commune to confirm the delivery fee." }
 };
 
 export function CheckoutView({
@@ -84,9 +88,10 @@ export function CheckoutView({
   const [promoCode, setPromoCode] = useState("");
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [pending, startTransition] = useTransition();
   const idempotency = useRef<string>("");
+  const copy = fieldCopy[locale];
 
   const [newAddress, setNewAddress] = useState({
     label: "Domicile",
@@ -157,31 +162,45 @@ export function CheckoutView({
     );
   }
 
+  function clearFieldError(key: FieldKey) {
+    setFieldErrors((current) => {
+      if (!current[key]) return current;
+      const next = { ...current };
+      delete next[key];
+      return next;
+    });
+  }
+
   function validateNewAddress(): boolean {
-    const errors: Record<string, string> = {};
-    const phone = newAddress.phone.replace(/\s/g, "");
-    if (!newAddress.recipientName.trim()) {
-      errors["recipientName"] = nameCopy[locale].error;
-    }
-    if (!DZ_PHONE.test(newAddress.phone.trim())) {
-      errors["phone"] = phoneCopy[locale].error;
-    }
-    if (newAddress.addressLine.trim().length < 5) {
-      errors["addressLine"] = addressCopy[locale].error;
-    }
-    if (!demoMode && !newAddress.communeId) {
-      errors["communeId"] = communeCopy[locale].error;
-    }
+    const errors: FieldErrors = {};
+    if (!newAddress.recipientName.trim()) errors.recipientName = copy.name;
+    if (!isAlgerianPhone(newAddress.phone)) errors.phone = copy.phone;
+    if (newAddress.addressLine.trim().length < 5) errors.addressLine = copy.address;
+    if (!demoMode && !newAddress.communeId) errors.communeId = copy.commune;
     setFieldErrors(errors);
-    return Object.keys(errors).length === 0;
+
+    const firstInvalid = (Object.keys(errors) as FieldKey[])[0];
+    if (firstInvalid) {
+      const idMap: Record<FieldKey, string> = {
+        recipientName: "co-recipient",
+        phone: "co-phone",
+        addressLine: "co-address",
+        communeId: "co-commune"
+      };
+      document.getElementById(idMap[firstInvalid])?.focus();
+      return false;
+    }
+    return true;
   }
 
   function submit() {
     setError("");
-    if (selected === "new" && !validateNewAddress()) {
-      return;
-    }
-    if (selected !== "new" && !selectedAddress) {
+    if (selected === "new") {
+      if (!validateNewAddress()) {
+        setError(t.errors.invalid_input);
+        return;
+      }
+    } else if (!selectedAddress) {
       setError(t.checkout.missingAddress);
       return;
     }
@@ -230,7 +249,7 @@ export function CheckoutView({
             JSON.stringify(result.snapshot)
           );
         } catch {
-          // Storage unavailable — confirmation page shows its empty state.
+          // Storage unavailable: the confirmation page will simply show its empty state.
         }
       }
 
@@ -259,7 +278,6 @@ export function CheckoutView({
             submit();
           }}
         >
-          {/* ── Step 1: delivery address ── */}
           <section className="checkout-card" aria-labelledby="checkout-address-title">
             <h2 id="checkout-address-title">
               <span className="step-number">1</span> {t.checkout.deliveryAddress}
@@ -304,7 +322,6 @@ export function CheckoutView({
 
             {selected === "new" ? (
               <div className="form-grid" style={{ marginTop: 14 }}>
-                {/* Label */}
                 <div className="field">
                   <label htmlFor="co-label">{t.checkout.label}</label>
                   <input
@@ -312,13 +329,11 @@ export function CheckoutView({
                     value={newAddress.label}
                     maxLength={50}
                     onChange={(event) =>
-                      setNewAddress((prev) => ({ ...prev, label: event.target.value }))
+                      setNewAddress((value) => ({ ...value, label: event.target.value }))
                     }
                     required
                   />
                 </div>
-
-                {/* Recipient */}
                 <div className="field">
                   <label htmlFor="co-recipient">{t.checkout.recipient}</label>
                   <input
@@ -326,57 +341,61 @@ export function CheckoutView({
                     value={newAddress.recipientName}
                     maxLength={120}
                     autoComplete="name"
-                    aria-invalid={Boolean(fieldErrors["recipientName"])}
-                    aria-describedby={fieldErrors["recipientName"] ? "co-recipient-error" : undefined}
+                    aria-invalid={fieldErrors.recipientName ? true : undefined}
+                    aria-describedby={fieldErrors.recipientName ? "co-recipient-error" : undefined}
                     onChange={(event) => {
-                      setNewAddress((prev) => ({ ...prev, recipientName: event.target.value }));
-                      if (fieldErrors["recipientName"]) setFieldErrors((prev) => ({ ...prev, recipientName: "" }));
+                      setNewAddress((value) => ({ ...value, recipientName: event.target.value }));
+                      clearFieldError("recipientName");
                     }}
                     required
                   />
-                  {fieldErrors["recipientName"] ? (
-                    <span id="co-recipient-error" className="field-error" role="alert">{fieldErrors["recipientName"]}</span>
+                  {fieldErrors.recipientName ? (
+                    <span id="co-recipient-error" className="field-error" role="alert">
+                      {fieldErrors.recipientName}
+                    </span>
                   ) : null}
                 </div>
-
-                {/* Phone */}
                 <div className="field">
                   <label htmlFor="co-phone">{t.checkout.phone}</label>
                   <input
                     id="co-phone"
                     type="tel"
                     dir="ltr"
+                    inputMode="tel"
                     value={newAddress.phone}
                     maxLength={24}
                     autoComplete="tel"
                     placeholder="05 XX XX XX XX"
-                    aria-invalid={Boolean(fieldErrors["phone"])}
-                    aria-describedby="co-phone-hint co-phone-error"
+                    aria-invalid={fieldErrors.phone ? true : undefined}
+                    aria-describedby={fieldErrors.phone ? "co-phone-hint co-phone-error" : "co-phone-hint"}
                     onChange={(event) => {
-                      setNewAddress((prev) => ({ ...prev, phone: event.target.value }));
-                      if (fieldErrors["phone"]) setFieldErrors((prev) => ({ ...prev, phone: "" }));
+                      setNewAddress((value) => ({ ...value, phone: event.target.value }));
+                      clearFieldError("phone");
                     }}
                     required
                   />
-                  <span id="co-phone-hint" className="field-hint">{phoneCopy[locale].hint}</span>
-                  {fieldErrors["phone"] ? (
-                    <span id="co-phone-error" className="field-error" role="alert">{fieldErrors["phone"]}</span>
+                  <small id="co-phone-hint" className="field-hint">
+                    {copy.phoneHint}
+                  </small>
+                  {fieldErrors.phone ? (
+                    <span id="co-phone-error" className="field-error" role="alert">
+                      {fieldErrors.phone}
+                    </span>
                   ) : null}
                 </div>
-
-                {/* Wilaya */}
                 <div className="field">
                   <label htmlFor="co-wilaya">{t.checkout.wilaya}</label>
                   <select
                     id="co-wilaya"
                     value={newAddress.wilayaCode}
-                    onChange={(event) =>
-                      setNewAddress((prev) => ({
-                        ...prev,
+                    onChange={(event) => {
+                      setNewAddress((value) => ({
+                        ...value,
                         wilayaCode: Number(event.target.value),
                         communeId: 0
-                      }))
-                    }
+                      }));
+                      clearFieldError("communeId");
+                    }}
                   >
                     {wilayas.map((wilaya) => (
                       <option key={wilaya.code} value={wilaya.code}>
@@ -390,8 +409,6 @@ export function CheckoutView({
                     ))}
                   </select>
                 </div>
-
-                {/* Commune */}
                 {demoMode ? (
                   <div className="field">
                     <label htmlFor="co-commune">{t.checkout.commune}</label>
@@ -401,7 +418,7 @@ export function CheckoutView({
                       maxLength={200}
                       placeholder={t.checkout.commune}
                       onChange={(event) =>
-                        setNewAddress((prev) => ({ ...prev, landmark: event.target.value }))
+                        setNewAddress((value) => ({ ...value, landmark: event.target.value }))
                       }
                     />
                     <small className="field-hint">{t.checkout.communePreview}</small>
@@ -412,11 +429,14 @@ export function CheckoutView({
                     <select
                       id="co-commune"
                       value={newAddress.communeId || ""}
-                      aria-invalid={Boolean(fieldErrors["communeId"])}
-                      aria-describedby={fieldErrors["communeId"] ? "co-commune-error" : undefined}
+                      aria-invalid={fieldErrors.communeId ? true : undefined}
+                      aria-describedby={fieldErrors.communeId ? "co-commune-error" : undefined}
                       onChange={(event) => {
-                        setNewAddress((prev) => ({ ...prev, communeId: Number(event.target.value) }));
-                        if (fieldErrors["communeId"]) setFieldErrors((prev) => ({ ...prev, communeId: "" }));
+                        setNewAddress((value) => ({
+                          ...value,
+                          communeId: Number(event.target.value)
+                        }));
+                        clearFieldError("communeId");
                       }}
                       required
                     >
@@ -431,13 +451,16 @@ export function CheckoutView({
                         </option>
                       ))}
                     </select>
-                    {fieldErrors["communeId"] ? (
-                      <span id="co-commune-error" className="field-error" role="alert">{fieldErrors["communeId"]}</span>
+                    {fieldErrors.communeId ? (
+                      <span id="co-commune-error" className="field-error" role="alert">
+                        {fieldErrors.communeId}
+                      </span>
+                    ) : null}
+                    {filteredCommunes.length === 0 ? (
+                      <small className="field-hint">{t.checkout.deliveryUnavailable}</small>
                     ) : null}
                   </div>
                 )}
-
-                {/* Address line */}
                 <div className="field span-2">
                   <label htmlFor="co-address">{t.checkout.addressLine}</label>
                   <input
@@ -445,170 +468,193 @@ export function CheckoutView({
                     value={newAddress.addressLine}
                     maxLength={300}
                     autoComplete="street-address"
-                    aria-invalid={Boolean(fieldErrors["addressLine"])}
-                    aria-describedby={fieldErrors["addressLine"] ? "co-address-error" : undefined}
+                    aria-invalid={fieldErrors.addressLine ? true : undefined}
+                    aria-describedby={fieldErrors.addressLine ? "co-address-error" : undefined}
                     onChange={(event) => {
-                      setNewAddress((prev) => ({ ...prev, addressLine: event.target.value }));
-                      if (fieldErrors["addressLine"]) setFieldErrors((prev) => ({ ...prev, addressLine: "" }));
+                      setNewAddress((value) => ({ ...value, addressLine: event.target.value }));
+                      clearFieldError("addressLine");
                     }}
                     required
                   />
-                  {fieldErrors["addressLine"] ? (
-                    <span id="co-address-error" className="field-error" role="alert">{fieldErrors["addressLine"]}</span>
+                  {fieldErrors.addressLine ? (
+                    <span id="co-address-error" className="field-error" role="alert">
+                      {fieldErrors.addressLine}
+                    </span>
                   ) : null}
                 </div>
-
-                {/* Landmark */}
                 <div className="field span-2">
                   <label htmlFor="co-landmark">
-                    {t.checkout.landmark}{" "}
-                    <span className="label-optional">({t.common.optional})</span>
+                    {t.checkout.landmark} <small>({t.common.optional})</small>
                   </label>
                   <input
                     id="co-landmark"
                     value={newAddress.landmark}
                     maxLength={200}
                     onChange={(event) =>
-                      setNewAddress((prev) => ({ ...prev, landmark: event.target.value }))
+                      setNewAddress((value) => ({ ...value, landmark: event.target.value }))
                     }
                   />
                 </div>
-
-                {/* Save as default */}
-                {addresses.length > 0 ? (
+                {!demoMode ? (
                   <label className="checkbox-row span-2">
                     <input
                       type="checkbox"
                       checked={newAddress.isDefault}
                       onChange={(event) =>
-                        setNewAddress((prev) => ({ ...prev, isDefault: event.target.checked }))
+                        setNewAddress((value) => ({ ...value, isDefault: event.target.checked }))
                       }
                     />
-                    {t.checkout.saveAsDefault}
+                    {t.checkout.saveAddress}
                   </label>
                 ) : null}
               </div>
             ) : null}
           </section>
 
-          {/* ── Step 2: order note and promo ── */}
+          <section className="checkout-card" aria-labelledby="checkout-delivery-title">
+            <h2 id="checkout-delivery-title">
+              <span className="step-number">2</span> {t.checkout.delivery}
+            </h2>
+            {zone ? (
+              <>
+                <div className="summary-row">
+                  <span>{t.checkout.fee}</span>
+                  <span>{fee === 0 ? t.checkout.free : formatDzd(fee, locale)}</span>
+                </div>
+                {zone.estimated_days_min !== null || zone.estimated_days_max !== null ? (
+                  <div className="summary-row">
+                    <span>{t.checkout.estimated}</span>
+                    <span>
+                      {zone.estimated_days_min ?? 0}–{zone.estimated_days_max ?? "?"}{" "}
+                      {t.checkout.days}
+                    </span>
+                  </div>
+                ) : null}
+                {zone.min_order_dzd ? (
+                  <div className="summary-row">
+                    <span>{t.checkout.minOrder}</span>
+                    <span>{formatDzd(zone.min_order_dzd, locale)}</span>
+                  </div>
+                ) : null}
+                {belowMinimum ? (
+                  <div className="notice notice-warning" role="status">
+                    <AlertTriangle size={16} aria-hidden="true" />
+                    <div>{t.errors.delivery_min_order}</div>
+                  </div>
+                ) : null}
+              </>
+            ) : selectedCommune ? (
+              <div className="notice notice-warning" role="status">
+                <AlertTriangle size={16} aria-hidden="true" />
+                <div>{t.checkout.deliveryUnavailable}</div>
+              </div>
+            ) : (
+              <p className="small muted">{t.checkout.communeFirst}</p>
+            )}
+          </section>
+
           <section className="checkout-card" aria-labelledby="checkout-note-title">
             <h2 id="checkout-note-title">
-              <span className="step-number">2</span> {t.checkout.noteLabel}
+              <span className="step-number">3</span> {t.checkout.note}
             </h2>
-            <div className="form-grid">
-              <div className="field span-2">
-                <label htmlFor="co-note">
-                  {t.checkout.noteLabel}{" "}
-                  <span className="label-optional">({t.common.optional})</span>
-                </label>
-                <textarea
-                  id="co-note"
-                  value={note}
-                  rows={3}
-                  maxLength={500}
-                  onChange={(event) => setNote(event.target.value)}
-                />
-              </div>
-              <div className="field span-2">
-                <label htmlFor="co-promo">
-                  {t.checkout.promoLabel}{" "}
-                  <span className="label-optional">({t.common.optional})</span>
-                </label>
-                <input
-                  id="co-promo"
-                  value={promoCode}
-                  maxLength={40}
-                  autoComplete="off"
-                  onChange={(event) => setPromoCode(event.target.value.toUpperCase())}
-                />
-              </div>
+            <div className="field">
+              <label htmlFor="co-note">
+                {t.checkout.note} <small>({t.common.optional})</small>
+              </label>
+              <textarea
+                id="co-note"
+                value={note}
+                maxLength={1000}
+                onChange={(event) => setNote(event.target.value)}
+              />
+            </div>
+            <div className="field" style={{ marginTop: 12 }}>
+              <label htmlFor="co-promo">
+                {t.checkout.promo} <small>({t.common.optional})</small>
+              </label>
+              <input
+                id="co-promo"
+                value={promoCode}
+                maxLength={40}
+                autoComplete="off"
+                autoCapitalize="characters"
+                placeholder={t.checkout.promoPlaceholder}
+                onChange={(event) => setPromoCode(event.target.value.toUpperCase())}
+              />
             </div>
           </section>
 
-          {/* ── Global error ── */}
-          {error ? (
-            <div className="checkout-error" role="alert" aria-live="assertive">
-              <AlertTriangle size={16} aria-hidden="true" />
-              {error}
-            </div>
-          ) : null}
-
-          {/* ── Submit ── */}
-          <button
-            type="submit"
-            className="button button-dark checkout-submit"
-            disabled={pending || belowMinimum}
-            aria-busy={pending}
-            aria-disabled={belowMinimum}
-          >
-            {pending ? (
-              <Loader2 size={16} className="spin" aria-hidden="true" />
-            ) : (
-              <CheckCircle2 size={16} aria-hidden="true" />
-            )}
-            {pending ? t.common.saving : t.checkout.placeOrder}
-          </button>
-
-          {belowMinimum && zone?.min_order_dzd ? (
-            <p className="field-hint" role="status">
-              {t.checkout.belowMinimum} {formatDzd(zone.min_order_dzd, locale)}
+          <section className="checkout-card" aria-labelledby="checkout-payment-title">
+            <h2 id="checkout-payment-title">
+              <span className="step-number">4</span> {t.checkout.payment}
+            </h2>
+            <p className="small" style={{ margin: 0, color: "#58635b" }}>
+              {t.checkout.cod}
             </p>
+            <p className="checkout-terms">{t.checkout.paymentNote}</p>
+          </section>
+
+          {error ? (
+            <div className="notice notice-error" role="alert">
+              <AlertTriangle size={16} aria-hidden="true" />
+              <div>{error}</div>
+            </div>
           ) : null}
         </form>
 
-        {/* ── Summary ── */}
-        <aside className="checkout-summary" aria-labelledby="checkout-summary-title">
-          <section className="checkout-card" aria-labelledby="checkout-summary-title">
-            <h2 id="checkout-summary-title">
-              <span className="step-number">3</span> {t.checkout.summary}
-            </h2>
-            <ul className="checkout-items">
+        <aside className="checkout-summary">
+          <div className="checkout-card">
+            <h2>{t.checkout.summary}</h2>
+            <div className="checkout-items">
               {items.map((item) => (
-                <li key={item.productId} className="checkout-item">
-                  <span className="checkout-item-name">
-                    {item.name} <span className="cart-price-breakdown">× {item.quantity}</span>
+                <div className="checkout-item" key={item.productId}>
+                  <span>
+                    <span>{item.name}</span>
+                    <small> × {item.quantity}</small>
                   </span>
                   <span className="mono">{formatDzd(item.price * item.quantity, locale)}</span>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
             <div className="summary-row">
-              <span>{t.cart.subtotal}</span>
+              <span>{t.checkout.subtotal}</span>
               <span className="mono">{formatDzd(subtotal, locale)}</span>
             </div>
             <div className="summary-row">
-              <span>{t.checkout.delivery}</span>
+              <span>{t.checkout.fee}</span>
               <span className="mono">
-                {zone ? (fee === 0 ? (
-                  <span style={{ color: "var(--dc-success)" }}>
-                    {typeof zone.free_delivery_threshold_dzd === "number" ? "✓ " : ""}
-                    {locale === "ar" ? "مجاني" : locale === "en" ? "Free" : "Offert"}
-                  </span>
-                ) : (
-                  formatDzd(fee, locale)
-                )) : "—"}
+                {zone ? (fee === 0 ? t.checkout.free : formatDzd(fee, locale)) : "—"}
               </span>
             </div>
-            {zone?.min_order_dzd ? (
-              <div className="summary-row muted">
-                <span>{t.checkout.minOrder}</span>
-                <span className="mono">{formatDzd(zone.min_order_dzd, locale)}</span>
+            {promoCode ? (
+              <div className="summary-row">
+                <span>{t.checkout.discount}</span>
+                <span className="small muted">{t.cart.priceNote}</span>
               </div>
             ) : null}
             <div className="summary-row total">
-              <span>{t.common.total}</span>
+              <span>{t.checkout.total}</span>
               <strong>{formatDzd(previewTotal, locale)}</strong>
             </div>
-            <p className="cart-note">{t.cart.priceNote}</p>
-            <div className="checkout-trust">
-              <ShieldCheck size={15} aria-hidden="true" />
-              {t.checkout.secureOrder}
-            </div>
-            {demoMode ? (
-              <span className="demo-badge" style={{ marginTop: 10 }}>{t.demo.badge}</span>
-            ) : null}
-          </section>
+            <p className="checkout-terms">{t.checkout.terms}</p>
+            <button
+              type="button"
+              className="button button-dark"
+              onClick={submit}
+              disabled={pending || belowMinimum || !zone}
+              aria-busy={pending}
+            >
+              {pending ? (
+                <Loader2 size={16} className="spin" aria-hidden="true" />
+              ) : (
+                <CheckCircle2 size={16} aria-hidden="true" />
+              )}
+              {pending ? t.checkout.processing : t.checkout.placeOrder}
+            </button>
+            <p className="checkout-terms">
+              <ShieldCheck size={12} aria-hidden="true" /> {t.checkout.secureNote}
+            </p>
+          </div>
         </aside>
       </div>
     </div>
