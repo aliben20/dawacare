@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 
 import { CartProvider } from "@/components/cart/cart-provider";
+import { MobileBottomNav } from "@/components/store/mobile-bottom-nav";
 import { SiteFooter } from "@/components/store/site-footer";
 import { SiteHeader } from "@/components/store/site-header";
 import { StorefrontStructuredData } from "@/components/store/storefront-structured-data";
@@ -63,6 +64,7 @@ export default async function StoreLayout({
           categories={categories}
           preview={settingsResult.status === "unconfigured"}
         />
+        <MobileBottomNav locale={locale} signedIn={Boolean(viewer.user)} />
       </div>
     </CartProvider>
   );
