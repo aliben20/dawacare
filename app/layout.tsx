@@ -4,6 +4,9 @@ import "./globals.css";
 import "./app.css";
 import "./storefront-enhancements.css";
 import "./storefront-background.css";
+import "./reference-homepage.css";
+import "./about-page.css";
+import "./dawacare-artwork.css";
 
 import { siteUrl } from "@/lib/env";
 import { isRtl } from "@/lib/i18n/config";
@@ -48,15 +51,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#064b38",
   width: "device-width",
   initialScale: 1,
-  themeColor: "#064b38",
-  colorScheme: "light"
+  maximumScale: 5
 };
 
 export default async function RootLayout({
   children
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   const locale = await getLocale();
 
   return (

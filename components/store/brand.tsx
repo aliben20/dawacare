@@ -5,10 +5,12 @@ export function Brand({ href = "/" }: { href?: string }) {
   return (
     <Link href={href} className="brand" aria-label="DAWACARE — accueil">
       <span className="brand-mark" aria-hidden="true">
-        <HeartPulse size={23} strokeWidth={1.6} />
+        <HeartPulse size={34} strokeWidth={1.75} />
       </span>
-      <span>
-        DAWA<span className="brand-gold">CARE</span>
+      <span className="brand-wordmark">
+        <strong>
+          DAWA<span className="brand-gold">CARE</span>
+        </strong>
         <small>PHARMACIE EN LIGNE</small>
       </span>
     </Link>

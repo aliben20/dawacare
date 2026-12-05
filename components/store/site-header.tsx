@@ -1,5 +1,17 @@
 import Link from "next/link";
-import { Headset, Search, UserRound } from "lucide-react";
+import {
+  BadgePercent,
+  Heart,
+  HelpCircle,
+  Home,
+  Info,
+  Phone,
+  Search,
+  Sparkles,
+  Store,
+  Truck,
+  UserRound
+} from "lucide-react";
 
 import { Brand } from "@/components/store/brand";
 import { CartCount } from "@/components/store/cart-count";
@@ -18,6 +30,36 @@ function categoryName(category: StorefrontCategory, locale: Locale) {
       ? category.name_en
       : category.name_fr;
 }
+
+const topCopy: Record<Locale, { delivery: string; priority: string; help: string; track: string; about: string }> = {
+  fr: {
+    delivery: "Livraison offerte en Algérie dès 3000 DA",
+    priority: "Votre santé, notre priorité",
+    help: "Aide",
+    track: "Suivre ma commande",
+    about: "À propos"
+  },
+  ar: {
+    delivery: "توصيل مجاني عبر الجزائر للطلبات فوق 3000 دج",
+    priority: "صحتكم، أولويتنا",
+    help: "مساعدة",
+    track: "تتبع الطلب",
+    about: "من نحن"
+  },
+  en: {
+    delivery: "Free delivery across Algeria for orders over 3000 DA",
+    priority: "Your health, our priority",
+    help: "Help",
+    track: "Track Order",
+    about: "About Us"
+  }
+};
+
+const navCopy: Record<Locale, { offers: string }> = {
+  fr: { offers: "Offres" },
+  ar: { offers: "العروض" },
+  en: { offers: "Offers" }
+};
 
 export function SiteHeader({
   locale,
@@ -38,19 +80,30 @@ export function SiteHeader({
   categories: StorefrontCategory[];
   wilayas: Wilaya[];
 }) {
+  const utility = topCopy[locale];
+  const nav = navCopy[locale];
+
   return (
     <>
       <div className="announcement">
-        <div className="announcement-inner">
-          <span className="announcement-dot" aria-hidden="true" />
-          <p>{announcement || t.home.announcement}</p>
-          {t.home.announcementSecondary ? (
-            <span className="announcement-secondary">{t.home.announcementSecondary}</span>
-          ) : null}
+        <div className="announcement-inner dc-announcement-grid">
+          <p className="dc-announcement-delivery">
+            <Truck size={14} aria-hidden="true" />
+            <span>{utility.delivery}</span>
+          </p>
+          <p className="dc-announcement-priority">
+            <Heart size={13} fill="currentColor" aria-hidden="true" />
+            <span>{announcement || utility.priority}</span>
+          </p>
+          <nav className="dc-utility-links" aria-label={utility.help}>
+            <Link href="/contact">{utility.help}</Link>
+            <Link href="/account">{utility.track}</Link>
+            <Link href="/contact">{copy.header.contact}</Link>
+          </nav>
         </div>
       </div>
 
-      <header className="store-header">
+      <header className="store-header dc-store-header">
         <div className="header-main">
           <div className="header-main-inner">
             <MobileNav
@@ -114,7 +167,7 @@ export function SiteHeader({
                 className="header-action"
                 aria-label={signedIn ? copy.header.account : t.nav.signIn}
               >
-                <UserRound size={19} aria-hidden="true" />
+                <UserRound size={21} aria-hidden="true" />
                 <span>
                   <small>{signedIn ? t.account.welcome : copy.header.account}</small>
                   <b>{signedIn ? t.account.title : t.nav.signIn}</b>
@@ -129,14 +182,15 @@ export function SiteHeader({
           <div className="header-subnav-inner">
             <MegaMenu categories={categories} locale={locale} copy={copy} />
             <nav className="header-links" aria-label={copy.header.categories}>
-              <Link href="/shop">{copy.header.shop}</Link>
-              <Link href="/shop?sort=newest">{copy.mega.newArrivals}</Link>
-              <Link href="/delivery">{copy.header.delivery}</Link>
-              <Link href="/#engagements">{copy.header.commitments}</Link>
-              <Link href="/contact">{copy.header.contact}</Link>
+              <Link href="/shop"><Home size={15} aria-hidden="true" />{copy.header.shop}</Link>
+              <Link href="/shop?sort=newest"><Sparkles size={15} aria-hidden="true" />{copy.mega.newArrivals}</Link>
+              <Link href="/shop?featured=true"><BadgePercent size={15} aria-hidden="true" />{nav.offers}</Link>
+              <Link href="/#engagements"><Store size={15} aria-hidden="true" />{copy.header.commitments}</Link>
+              <Link href="/about"><Info size={15} aria-hidden="true" />{utility.about}</Link>
+              <Link href="/contact"><Phone size={15} aria-hidden="true" />{copy.header.contact}</Link>
             </nav>
             <Link href="/contact" className="header-help">
-              <Headset size={17} aria-hidden="true" />
+              <HelpCircle size={16} aria-hidden="true" />
               <span>
                 <small>{copy.header.help}</small>
                 <b>{copy.header.call}</b>

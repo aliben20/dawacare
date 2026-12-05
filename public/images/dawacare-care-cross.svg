@@ -1,0 +1,17 @@
+<svg width="900" height="900" viewBox="0 0 900 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="100" y1="80" x2="760" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A694E" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#003D2D" stop-opacity=".035"/>
+    </linearGradient>
+    <linearGradient id="a" x1="184" y1="200" x2="680" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E1BE67" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#D6A83F" stop-opacity=".045"/>
+    </linearGradient>
+  </defs>
+  <circle cx="450" cy="450" r="350" stroke="#00543D" stroke-opacity=".07" stroke-width="2"/>
+  <circle cx="450" cy="450" r="287" stroke="#D6A83F" stroke-opacity=".12" stroke-width="2" stroke-dasharray="10 18"/>
+  <path d="M371 188H529V371H712V529H529V712H371V529H188V371H371V188Z" fill="url(#g)"/>
+  <path d="M450 265C508 205 613 239 621 329C631 436 503 532 450 573C397 532 269 436 279 329C287 239 392 205 450 265Z" stroke="url(#a)" stroke-width="18"/>
+  <path d="M314 407H394L425 347L474 465L506 407H586" stroke="#D6A83F" stroke-opacity=".22" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
