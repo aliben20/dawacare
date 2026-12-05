@@ -91,7 +91,7 @@ export function SiteFooter({
 
         <div>
           <b>{copy.footer.companyTitle}</b>
-          <Link href="/#engagements">{copy.footer.about}</Link>
+          <Link href="/about">{copy.footer.about}</Link>
           <Link href="/legal#confidentialite">{copy.footer.privacy}</Link>
           <Link href="/legal#conditions">{copy.footer.terms}</Link>
           <Link href="/legal#ordonnance">{copy.footer.regulatory}</Link>
