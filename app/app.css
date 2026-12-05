@@ -6823,3 +6823,90 @@ html[lang="ar"] .delivery-facts b {
     flex-basis: 92%;
   }
 }
+
+
+/* Mobile footer: compact two-column layout instead of stacking every section */
+@media (max-width: 720px) {
+  .store-footer {
+    padding: 0 12px;
+  }
+
+  .store-footer > div.footer-top {
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px 16px;
+    padding-block: 24px 20px;
+  }
+
+  .store-footer > div.footer-top > .footer-brand,
+  .store-footer > div.footer-top > .footer-contact {
+    grid-column: auto;
+  }
+
+  .store-footer > div.footer-top > div {
+    min-width: 0;
+    gap: 6px;
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  .store-footer > div.footer-top b {
+    margin-bottom: 3px;
+    font-size: 9px;
+    letter-spacing: .08em;
+  }
+
+  .store-footer > div.footer-top a,
+  .store-footer > div.footer-top .footer-contact-empty,
+  .store-footer > div.footer-top .footer-hours {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  .store-footer .footer-brand p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .store-footer .footer-legal {
+    font-size: 8px;
+    line-height: 1.5;
+  }
+
+  .store-footer .brand {
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .store-footer .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .footer-trust {
+    gap: 5px 8px;
+  }
+
+  .footer-trust span {
+    font-size: 8px;
+  }
+
+  .store-footer > div.footer-bottom {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding-block: 13px 16px;
+    gap: 5px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .store-footer > div.footer-top {
+    gap: 18px 12px;
+  }
+}
