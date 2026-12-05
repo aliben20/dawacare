@@ -190,10 +190,10 @@ export default async function HomePage() {
           <span className="dc-hero-green-wave" />
           <span className="dc-hero-gold-wave" />
           <Image
-            src="/images/dawacare-home-hero-wide.webp"
+            src="/images/dawacare-home-hero-art.webp"
             alt=""
-            width={720}
-            height={405}
+            width={475}
+            height={715}
             priority
             className="dc-reference-hero-photo"
           />
