@@ -8,6 +8,12 @@ import type { Dictionary } from "@/lib/i18n/dictionary";
 import { localizeField } from "@/lib/i18n/localize";
 import type { Locale, StorefrontProduct } from "@/lib/types";
 
+const badgeCopy: Record<Locale, { featured: string; recent: string }> = {
+  fr: { featured: "Sélection", recent: "Nouveau" },
+  ar: { featured: "مختار", recent: "جديد" },
+  en: { featured: "Featured", recent: "New" }
+};
+
 export function ProductCard({
   product,
   locale,
@@ -20,6 +26,13 @@ export function ProductCard({
   const name = localizeField(product, "name", locale);
   const category = localizeField(product, "category_name", locale);
   const description = localizeField(product, "short_description", locale);
+  const createdAt = new Date(product.created_at).getTime();
+  const isRecent = Number.isFinite(createdAt) && Date.now() - createdAt <= 30 * 24 * 60 * 60 * 1000;
+  const merchandisingBadge = product.is_featured
+    ? badgeCopy[locale].featured
+    : isRecent
+      ? badgeCopy[locale].recent
+      : null;
 
   return (
     <article className="product-card">
@@ -42,6 +55,11 @@ export function ProductCard({
             <Pill size={30} strokeWidth={1.3} />
           </span>
         )}
+        {merchandisingBadge ? (
+          <span className={`product-badge ${product.is_featured ? "featured" : "recent"}`}>
+            {merchandisingBadge}
+          </span>
+        ) : null}
         <span className={`product-stock ${product.in_stock ? "" : "low"}`}>
           {product.in_stock ? t.shop.inStock : t.shop.outOfStock}
         </span>

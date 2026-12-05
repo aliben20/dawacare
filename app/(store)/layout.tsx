@@ -1,6 +1,9 @@
+import { headers } from "next/headers";
+
 import { CartProvider } from "@/components/cart/cart-provider";
 import { SiteFooter } from "@/components/store/site-footer";
 import { SiteHeader } from "@/components/store/site-header";
+import { StorefrontStructuredData } from "@/components/store/storefront-structured-data";
 import { getViewer } from "@/lib/auth/session";
 import { getDictionary } from "@/lib/i18n/server";
 import { getStorefrontCopy } from "@/lib/i18n/storefront";
@@ -15,21 +18,24 @@ export default async function StoreLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [{ locale, t }, viewer, settingsResult, categoriesResult, wilayasResult] =
+  const [{ locale, t }, viewer, settingsResult, categoriesResult, wilayasResult, headerStore] =
     await Promise.all([
       getDictionary(),
       getViewer(),
       getPublicSettings(),
       getStorefrontCategories(),
-      getWilayas()
+      getWilayas(),
+      headers()
     ]);
   const copy = getStorefrontCopy(locale);
   const settings = settingsResult.settings;
   const categories = categoriesResult.status === "ok" ? categoriesResult.data : [];
   const wilayas = wilayasResult.status === "ok" ? wilayasResult.data : [];
+  const nonce = headerStore.get("x-nonce") ?? undefined;
 
   return (
     <CartProvider>
+      <StorefrontStructuredData settings={settings} nonce={nonce} />
       <div className="storefront">
         <a className="skip-link" href="#main-content">
           {locale === "ar"
