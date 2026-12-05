@@ -136,8 +136,9 @@ export default async function AdminDeliveryPage({
               <div>
                 <h2>{editingZone ? "Modifier la zone" : "Nouvelle zone"}</h2>
                 <p>
-                  Les communes sont importées depuis un fichier officiel. Tant qu’aucune
-                  commune n’est importée, utilisez « couvre toutes les communes ».
+                  Les 1 541 communes officielles (69 wilayas) sont disponibles. Laissez
+                  « couvre toutes les communes » ou indiquez les identifiants des communes
+                  couvertes par cette zone.
                 </p>
               </div>
               {editingZone ? (

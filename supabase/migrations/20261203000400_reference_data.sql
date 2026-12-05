@@ -1,7 +1,7 @@
--- Real Algerian wilaya reference data (official 58-wilaya structure, 2021).
--- Communes are intentionally not fabricated: import them from the official
--- Journal Officiel list through Admin > Delivery > Import communes.
--- See docs/communes-template.csv for the exact import format.
+-- Real Algerian wilaya reference data (69 wilayas, Law N° 26-06 of April 2026).
+-- Communes are seeded by 20261204000200_communes_data.sql from the official
+-- Journal Officiel list (1,541 communes). docs/communes-template.csv documents
+-- the import format if you need to load a newer official list.
 
 insert into public.wilayas (code, name_fr, name_ar, name_en) values
   (1, 'Adrar', 'أدرار', 'Adrar'),

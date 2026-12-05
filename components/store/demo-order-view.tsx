@@ -201,6 +201,12 @@ export function DemoOrderView({
                   {snapshot.delivery.landmark}
                 </>
               ) : null}
+              {snapshot.delivery.communeName ? (
+                <>
+                  <br />
+                  {snapshot.delivery.communeName}
+                </>
+              ) : null}
               <br />
               {snapshot.delivery.wilayaName}
               <br />

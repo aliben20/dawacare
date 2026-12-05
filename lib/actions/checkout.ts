@@ -10,6 +10,7 @@ import {
   demoProductById,
   demoWilayaName
 } from "@/lib/demo/catalog";
+import { demoCommuneById } from "@/lib/demo/communes";
 import { hasDemoSession } from "@/lib/demo/session";
 import { isSupabaseConfigured } from "@/lib/env";
 import { translateError } from "@/lib/i18n/errors";
@@ -46,6 +47,7 @@ export interface DemoOrderSnapshot {
     phone: string;
     wilayaCode: number;
     wilayaName: string;
+    communeName?: string;
     addressLine: string;
     landmark?: string;
   };
@@ -119,6 +121,7 @@ const demoOrderSchema = z.object({
   recipientName: z.string().trim().min(2).max(120),
   phone: z.string().trim().min(6).max(24).regex(/^[0-9+() -]+$/),
   wilayaCode: z.coerce.number().int().min(1).max(69),
+  communeId: z.coerce.number().int().positive(),
   addressLine: z.string().trim().min(5).max(300),
   landmark: z.string().trim().max(200).optional(),
   customerNote: z.string().trim().max(1000).optional()
@@ -132,6 +135,7 @@ async function placeDemoOrder(input: PlaceOrderInput): Promise<PlaceOrderResult>
     recipientName: input.newAddress?.recipientName,
     phone: input.newAddress?.phone,
     wilayaCode: input.newAddress?.wilayaCode,
+    communeId: input.newAddress?.communeId,
     addressLine: input.newAddress?.addressLine,
     landmark: input.newAddress?.landmark,
     customerNote: input.customerNote
@@ -155,6 +159,11 @@ async function placeDemoOrder(input: PlaceOrderInput): Promise<PlaceOrderResult>
 
   const subtotal = items.reduce((sum, item) => sum + item.lineTotalDzd, 0);
   if (subtotal < DEMO_MIN_ORDER) return { ok: false, message: t.errors.delivery_min_order };
+
+  const commune = demoCommuneById(parsed.data.communeId);
+  if (!commune || commune.wilaya_code !== parsed.data.wilayaCode) {
+    return { ok: false, message: t.errors.invalid_input };
+  }
 
   const zone = demoDeliveryZones().find(
     (entry) => entry.wilaya_code === parsed.data.wilayaCode
@@ -187,6 +196,7 @@ async function placeDemoOrder(input: PlaceOrderInput): Promise<PlaceOrderResult>
         phone: parsed.data.phone,
         wilayaCode: parsed.data.wilayaCode,
         wilayaName: wilaya?.name_fr ?? String(parsed.data.wilayaCode),
+        communeName: commune.name_fr,
         addressLine: parsed.data.addressLine,
         landmark: parsed.data.landmark
       },

@@ -176,7 +176,7 @@ export function CheckoutView({
     if (!newAddress.recipientName.trim()) errors.recipientName = copy.name;
     if (!isAlgerianPhone(newAddress.phone)) errors.phone = copy.phone;
     if (newAddress.addressLine.trim().length < 5) errors.addressLine = copy.address;
-    if (!demoMode && !newAddress.communeId) errors.communeId = copy.commune;
+    if (!newAddress.communeId) errors.communeId = copy.commune;
     setFieldErrors(errors);
 
     const firstInvalid = (Object.keys(errors) as FieldKey[])[0];
@@ -409,58 +409,42 @@ export function CheckoutView({
                     ))}
                   </select>
                 </div>
-                {demoMode ? (
-                  <div className="field">
-                    <label htmlFor="co-commune">{t.checkout.commune}</label>
-                    <input
-                      id="co-commune"
-                      value={newAddress.landmark}
-                      maxLength={200}
-                      placeholder={t.checkout.commune}
-                      onChange={(event) =>
-                        setNewAddress((value) => ({ ...value, landmark: event.target.value }))
-                      }
-                    />
-                    <small className="field-hint">{t.checkout.communePreview}</small>
-                  </div>
-                ) : (
-                  <div className="field">
-                    <label htmlFor="co-commune">{t.checkout.commune}</label>
-                    <select
-                      id="co-commune"
-                      value={newAddress.communeId || ""}
-                      aria-invalid={fieldErrors.communeId ? true : undefined}
-                      aria-describedby={fieldErrors.communeId ? "co-commune-error" : undefined}
-                      onChange={(event) => {
-                        setNewAddress((value) => ({
-                          ...value,
-                          communeId: Number(event.target.value)
-                        }));
-                        clearFieldError("communeId");
-                      }}
-                      required
-                    >
-                      <option value="">{t.checkout.communeFirst}</option>
-                      {filteredCommunes.map((commune) => (
-                        <option key={commune.id} value={commune.id}>
-                          {locale === "ar"
-                            ? commune.name_ar
-                            : locale === "en"
-                              ? commune.name_en
-                              : commune.name_fr}
-                        </option>
-                      ))}
-                    </select>
-                    {fieldErrors.communeId ? (
-                      <span id="co-commune-error" className="field-error" role="alert">
-                        {fieldErrors.communeId}
-                      </span>
-                    ) : null}
-                    {filteredCommunes.length === 0 ? (
-                      <small className="field-hint">{t.checkout.deliveryUnavailable}</small>
-                    ) : null}
-                  </div>
-                )}
+                <div className="field">
+                  <label htmlFor="co-commune">{t.checkout.commune}</label>
+                  <select
+                    id="co-commune"
+                    value={newAddress.communeId || ""}
+                    aria-invalid={fieldErrors.communeId ? true : undefined}
+                    aria-describedby={fieldErrors.communeId ? "co-commune-error" : undefined}
+                    onChange={(event) => {
+                      setNewAddress((value) => ({
+                        ...value,
+                        communeId: Number(event.target.value)
+                      }));
+                      clearFieldError("communeId");
+                    }}
+                    required
+                  >
+                    <option value="">{t.checkout.communeFirst}</option>
+                    {filteredCommunes.map((commune) => (
+                      <option key={commune.id} value={commune.id}>
+                        {locale === "ar"
+                          ? commune.name_ar
+                          : locale === "en"
+                            ? commune.name_en
+                            : commune.name_fr}
+                      </option>
+                    ))}
+                  </select>
+                  {fieldErrors.communeId ? (
+                    <span id="co-commune-error" className="field-error" role="alert">
+                      {fieldErrors.communeId}
+                    </span>
+                  ) : null}
+                  {filteredCommunes.length === 0 ? (
+                    <small className="field-hint">{t.checkout.deliveryUnavailable}</small>
+                  ) : null}
+                </div>
                 <div className="field span-2">
                   <label htmlFor="co-address">{t.checkout.addressLine}</label>
                   <input

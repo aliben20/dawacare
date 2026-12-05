@@ -90,11 +90,12 @@ Create a **public** storage bucket named `product-images` (Product images are up
 through a server-only service client that validates MIME type and size; bucket path
 parsing assumes `…/storage/v1/object/public/product-images/…`).
 
-### 3.5 Communes (optional but recommended)
+### 3.5 Communes
 
-Wilayas are seeded; **communes are intentionally not fabricated**. Import real commune
-data via the SQL editor or a script using `docs/communes-template.csv` as the format
-reference.
+Wilayas are seeded, and so are the **1,541 official communes** across the 69 wilayas
+(Law N° 26-06 of 4 April 2026, Journal Officiel N° 25 of 5 April 2026), via
+`20261204000200_communes_data.sql`. `docs/communes-template.csv` documents the import
+format if you need to load a newer official list.
 
 ### 3.6 Bootstrap the first owner
 

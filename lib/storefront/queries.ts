@@ -11,6 +11,7 @@ import {
   demoRelatedProducts,
   demoSearchProducts
 } from "@/lib/demo/catalog";
+import { DEMO_COMMUNES } from "@/lib/demo/communes";
 import { isSupabaseConfigured } from "@/lib/env";
 import { isNewArrival } from "@/lib/storefront/new-arrivals";
 import { isMissingSchemaError } from "@/lib/supabase/errors";
@@ -282,7 +283,7 @@ export async function getWilayasAndCommunes(): Promise<
   QueryState<{ wilayas: Wilaya[]; communes: Commune[] }>
 > {
   if (!isSupabaseConfigured) {
-    return { status: "ok", data: { wilayas: DEMO_WILAYAS, communes: [] } };
+    return { status: "ok", data: { wilayas: DEMO_WILAYAS, communes: DEMO_COMMUNES } };
   }
   try {
     const supabase = await createSupabaseServerClient();
@@ -353,7 +354,11 @@ export async function getCheckoutReferenceData(): Promise<QueryState<CheckoutRef
   if (!isSupabaseConfigured) {
     return {
       status: "ok",
-      data: { wilayas: DEMO_WILAYAS, communes: [], zones: demoDeliveryZones() }
+      data: {
+        wilayas: DEMO_WILAYAS,
+        communes: DEMO_COMMUNES,
+        zones: demoDeliveryZones()
+      }
     };
   }
   try {
@@ -364,7 +369,7 @@ export async function getCheckoutReferenceData(): Promise<QueryState<CheckoutRef
         .from("communes")
         .select("id, wilaya_code, name_fr, name_ar, name_en")
         .order("name_fr")
-        .limit(2000),
+        .limit(3000),
       supabase.from("storefront_delivery_zones").select("*")
     ]);
 
