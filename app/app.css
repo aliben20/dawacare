@@ -5045,6 +5045,7 @@ html[lang="ar"] .delivery-stats b {
 }
 .shop-results {
   min-width: 0;
+  padding: 20px;
 }
 .shop-results-head {
   display: flex;
@@ -5829,6 +5830,9 @@ html[lang="ar"] .delivery-facts b {
   }
   .shop-results .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shop-results {
+    padding: 14px;
   }
   .shop-results-head {
     align-items: flex-start;
