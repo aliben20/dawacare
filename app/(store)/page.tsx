@@ -185,15 +185,11 @@ export default async function HomePage() {
         </div>
 
         <div className="dc-reference-hero-art" aria-hidden="true">
-          <span className="dc-hero-orbit dc-hero-orbit-one" />
-          <span className="dc-hero-orbit dc-hero-orbit-two" />
-          <span className="dc-hero-green-wave" />
-          <span className="dc-hero-gold-wave" />
           <Image
-            src="/images/dawacare-home-hero-art.webp"
+            src="/images/dawacare-home-hero-wide.webp"
             alt=""
-            width={475}
-            height={715}
+            width={600}
+            height={338}
             priority
             className="dc-reference-hero-photo"
           />
