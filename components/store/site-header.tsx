@@ -4,7 +4,7 @@ import {
   Heart,
   HelpCircle,
   Home,
-  MapPin,
+  Info,
   Phone,
   Search,
   Sparkles,
@@ -186,7 +186,7 @@ export function SiteHeader({
               <Link href="/shop?sort=newest"><Sparkles size={15} aria-hidden="true" />{copy.mega.newArrivals}</Link>
               <Link href="/shop?featured=true"><BadgePercent size={15} aria-hidden="true" />{nav.offers}</Link>
               <Link href="/#engagements"><Store size={15} aria-hidden="true" />{copy.header.commitments}</Link>
-              <Link href="/legal"><MapPin size={15} aria-hidden="true" />{utility.about}</Link>
+              <Link href="/about"><Info size={15} aria-hidden="true" />{utility.about}</Link>
               <Link href="/contact"><Phone size={15} aria-hidden="true" />{copy.header.contact}</Link>
             </nav>
             <Link href="/contact" className="header-help">
