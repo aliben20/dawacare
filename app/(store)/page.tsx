@@ -189,20 +189,14 @@ export default async function HomePage() {
           <span className="dc-hero-orbit dc-hero-orbit-two" />
           <span className="dc-hero-green-wave" />
           <span className="dc-hero-gold-wave" />
-          <span className="dc-hero-leaf dc-hero-leaf-one" />
-          <span className="dc-hero-leaf dc-hero-leaf-two" />
-          <span className="dc-hero-leaf dc-hero-leaf-three" />
-          <div className="dc-medicine-bottle">
-            <span className="dc-bottle-cap" />
-            <span className="dc-bottle-label">
-              <HeartPulse size={57} strokeWidth={1.55} />
-              <b>DAWA<span>CARE</span></b>
-              <small>PHARMACIE EN LIGNE</small>
-            </span>
-          </div>
-          <div className="dc-capsules">
-            {Array.from({ length: 10 }, (_, index) => <i key={index} />)}
-          </div>
+          <Image
+            src="/images/dawacare-home-hero-art.webp"
+            alt=""
+            width={475}
+            height={715}
+            priority
+            className="dc-reference-hero-photo"
+          />
           <div className="dc-script-message">
             <span>{content.scriptOne}</span>
             <b>{content.scriptTwo}</b>
