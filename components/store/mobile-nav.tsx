@@ -38,10 +38,6 @@ export function MobileNav({
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     if (!open) return;
 
     const previousOverflow = document.body.style.overflow;
@@ -81,7 +77,7 @@ export function MobileNav({
   }, [open]);
 
   return (
-    <div className="mobile-nav-root">
+    <div key={pathname} className="mobile-nav-root">
       <button
         ref={toggleRef}
         type="button"
