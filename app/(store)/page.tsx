@@ -2,7 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight, Baby, HeartPulse, Leaf, Pill, ShieldCheck, Stethoscope, Truck
+  ArrowLeft,
+  ArrowRight,
+  Baby,
+  BadgeCheck,
+  Headphones,
+  HeartPulse,
+  Leaf,
+  LockKeyhole,
+  Pill,
+  ShieldCheck,
+  Stethoscope,
+  Truck
 } from "lucide-react";
 
 import { ProductCard } from "@/components/store/product-card";
@@ -14,6 +25,7 @@ import {
   getStorefrontCategories,
   searchStorefrontProducts
 } from "@/lib/storefront/queries";
+import type { Locale } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "DAWACARE — Votre santé, notre priorité",
@@ -21,147 +33,257 @@ export const metadata: Metadata = {
 };
 
 const categoryVisuals = [
-  { slug: "medicaments", image: "/images/categories/medicaments.jpg", Icon: Pill },
-  { slug: "soins-visage", image: "/images/categories/soins-visage.jpg", Icon: Leaf },
-  { slug: "bebe-maman", image: "/images/categories/bebe-maman.jpg", Icon: Baby },
-  { slug: "complements", image: "/images/categories/complements.jpg", Icon: HeartPulse },
-  { slug: "materiel-medical", image: "/images/categories/materiel-medical.jpg", Icon: Stethoscope },
-  { slug: "hygiene", image: "/images/categories/hygiene.jpg", Icon: ShieldCheck }
+  { slug: "medicaments", Icon: Pill },
+  { slug: "soins-visage", Icon: Leaf },
+  { slug: "bebe-maman", Icon: Baby },
+  { slug: "complements", Icon: HeartPulse },
+  { slug: "materiel-medical", Icon: Stethoscope },
+  { slug: "hygiene", Icon: ShieldCheck }
 ];
+
+const pageCopy: Record<Locale, {
+  heroEyebrow: string;
+  heroTitle: string;
+  heroAccent: string;
+  heroBody: string;
+  shop: string;
+  commitments: string;
+  delivery: string;
+  secure: string;
+  support: string;
+  scriptOne: string;
+  scriptTwo: string;
+  categories: string[];
+  saleUpTo: string;
+  saleOff: string;
+  saleBody: string;
+  shopNow: string;
+  deliveryBadge: string;
+  deliveryTitle: string;
+  deliveryBody: string;
+  genuineTitle: string;
+  genuineBody: string;
+  learnMore: string;
+  bestSellers: string;
+  viewAll: string;
+}> = {
+  fr: {
+    heroEyebrow: "DAWACARE",
+    heroTitle: "Prenez soin de vous.",
+    heroAccent: "En toute confiance.",
+    heroBody: "Une pharmacie en ligne de confiance en Algérie, avec des produits de qualité, une livraison fiable et un accompagnement professionnel.",
+    shop: "Découvrir la boutique",
+    commitments: "Nos engagements",
+    delivery: "Livraison rapide partout en Algérie",
+    secure: "Paiements sécurisés",
+    support: "Accompagnement professionnel 24/7",
+    scriptOne: "Votre santé...",
+    scriptTwo: "Notre priorité",
+    categories: ["Médicaments", "Soins visage", "Bébé & Maman", "Vitamines & Compléments", "Matériel médical", "Bien-être"],
+    saleUpTo: "Jusqu’à",
+    saleOff: "30% de remise",
+    saleBody: "Sur une sélection de produits",
+    shopNow: "Acheter",
+    deliveryBadge: "Livraison offerte",
+    deliveryTitle: "Partout en Algérie",
+    deliveryBody: "Dès 3000 DA d’achat",
+    genuineTitle: "Produits 100% authentiques",
+    genuineBody: "Votre confiance est notre priorité",
+    learnMore: "En savoir plus",
+    bestSellers: "Nos meilleures ventes",
+    viewAll: "Voir tous les produits"
+  },
+  ar: {
+    heroEyebrow: "DAWACARE",
+    heroTitle: "اعتنِ بصحتك.",
+    heroAccent: "بكل ثقة.",
+    heroBody: "صيدلية إلكترونية موثوقة في الجزائر، بمنتجات عالية الجودة وتوصيل موثوق ودعم مهني.",
+    shop: "اكتشف المتجر",
+    commitments: "التزاماتنا",
+    delivery: "توصيل سريع عبر الجزائر",
+    secure: "دفع آمن",
+    support: "دعم مهني على مدار الساعة",
+    scriptOne: "صحتكم...",
+    scriptTwo: "أولويتنا",
+    categories: ["الأدوية", "العناية بالبشرة", "الأم والطفل", "الفيتامينات والمكملات", "الأجهزة الطبية", "العافية"],
+    saleUpTo: "خصم يصل إلى",
+    saleOff: "30%",
+    saleBody: "على منتجات مختارة",
+    shopNow: "تسوق الآن",
+    deliveryBadge: "توصيل مجاني",
+    deliveryTitle: "عبر الجزائر",
+    deliveryBody: "للطلبات فوق 3000 دج",
+    genuineTitle: "منتجات أصلية 100%",
+    genuineBody: "ثقتكم هي أولويتنا",
+    learnMore: "اعرف المزيد",
+    bestSellers: "الأكثر مبيعًا",
+    viewAll: "عرض كل المنتجات"
+  },
+  en: {
+    heroEyebrow: "DAWACARE",
+    heroTitle: "Take care of yourself.",
+    heroAccent: "With confidence.",
+    heroBody: "A trusted online pharmacy in Algeria, with quality products, reliable delivery and professional support.",
+    shop: "Explore Our Shop",
+    commitments: "Our Commitments",
+    delivery: "Fast Delivery Across Algeria",
+    secure: "Secure Payments",
+    support: "Professional Support 24/7",
+    scriptOne: "Your Health...",
+    scriptTwo: "Our Priority",
+    categories: ["Medicines", "Skincare", "Baby & Mom", "Vitamins & Supplements", "Medical Devices", "Wellness"],
+    saleUpTo: "Up to",
+    saleOff: "30% Off",
+    saleBody: "On selected products",
+    shopNow: "Shop Now",
+    deliveryBadge: "Free Delivery",
+    deliveryTitle: "Across Algeria",
+    deliveryBody: "On orders over 3000 DA",
+    genuineTitle: "100% Genuine Products",
+    genuineBody: "Your trust is our priority",
+    learnMore: "Learn More",
+    bestSellers: "Our Best Sellers",
+    viewAll: "View All Products"
+  }
+};
 
 export default async function HomePage() {
   const { locale, t } = await getDictionary();
   const copy = getStorefrontCopy(locale);
-  const [categoriesResult, featuredResult, newResult] = await Promise.all([
+  const content = pageCopy[locale];
+  const [categoriesResult, featuredResult] = await Promise.all([
     getStorefrontCategories(),
-    searchStorefrontProducts({ featured: true, limit: 8 }),
-    searchStorefrontProducts({ sort: "newest", limit: 8 })
+    searchStorefrontProducts({ featured: true, limit: 8 })
   ]);
 
   const categories = categoriesResult.status === "ok" ? categoriesResult.data.slice(0, 6) : [];
   const featured = featuredResult.status === "ok" ? featuredResult.data.products.slice(0, 8) : [];
-  const newest = newResult.status === "ok" ? newResult.data.products.slice(0, 8) : [];
-  // Use the bundled editorial pharmacy photograph for a consistent hero crop.
-  // Product photography belongs in product cards, not as a full-bleed hero background.
-  const heroImage = "/images/categories/complements.jpg";
-
-  const promoCards = locale === "fr"
-    ? [
-        { title: "Jusqu'à 30 % de réduction", body: "Sur une sélection de produits", href: "/shop?sort=offers", image: "/images/categories/medicaments.jpg", action: "Acheter" },
-        { title: "Livraison gratuite", body: "Partout en Algérie dès 3 000 DA", href: "/shop", image: "/images/categories/complements.jpg", action: "Découvrir" },
-        { title: "Produits 100 % authentiques", body: "Votre confiance est notre priorité", href: "/#dc-commitments", image: "/images/categories/materiel-medical.jpg", action: "Nos engagements" }
-      ]
-    : locale === "ar"
-      ? [
-          { title: "خصم يصل إلى 30٪", body: "على منتجات مختارة", href: "/shop?sort=offers", image: "/images/categories/medicaments.jpg", action: "تسوق الآن" },
-          { title: "توصيل مجاني", body: "في جميع أنحاء الجزائر ابتداءً من 3000 دج", href: "/shop", image: "/images/categories/complements.jpg", action: "اكتشف" },
-          { title: "منتجات أصلية 100٪", body: "ثقتكم أولويتنا", href: "/#dc-commitments", image: "/images/categories/materiel-medical.jpg", action: "التزاماتنا" }
-        ]
-      : [
-          { title: "Up to 30% Off", body: "On selected products", href: "/shop?sort=offers", image: "/images/categories/medicaments.jpg", action: "Shop now" },
-          { title: "Free Delivery Across Algeria", body: "On orders over 3,000 DA", href: "/shop", image: "/images/categories/complements.jpg", action: "Explore" },
-          { title: "100% Genuine Products", body: "Your trust is our priority", href: "/#dc-commitments", image: "/images/categories/materiel-medical.jpg", action: "Learn more" }
-      ];
 
   return (
-    <main className="dc-home">
-      <section className="dc-hero">
-        <div className="dc-hero-copy">
-          <span className="dc-kicker"><span /> DAWACARE</span>
-          <h1>{copy.home.heroTitle}<br /><em>{copy.home.heroAccent}</em></h1>
-          <p>{copy.home.heroBody}</p>
-          <div className="dc-hero-actions">
-            <Link href="/shop" className="dc-button-primary">{copy.home.heroCta}<ArrowRight size={17} /></Link>
-            <Link href="/#dc-categories" className="dc-button-secondary">{copy.home.heroSecondary}</Link>
+    <main className="dc-reference-home">
+      <section className="dc-reference-hero" aria-labelledby="dc-home-title">
+        <div className="dc-reference-hero-copy">
+          <span className="dc-reference-kicker"><i aria-hidden="true" />{content.heroEyebrow}</span>
+          <h1 id="dc-home-title">
+            {content.heroTitle}
+            <em>{content.heroAccent}</em>
+          </h1>
+          <p>{content.heroBody}</p>
+          <div className="dc-reference-actions">
+            <Link href="/shop" className="dc-reference-primary">
+              {content.shop}<ArrowRight size={18} className="directional-icon" aria-hidden="true" />
+            </Link>
+            <Link href="/#engagements" className="dc-reference-secondary">
+              {content.commitments}
+            </Link>
           </div>
-          <div className="dc-trust-points">
-            <span><Truck size={20} />{copy.home.service2Title}</span>
-            <span><ShieldCheck size={20} />{copy.home.heroPoint3}</span>
-            <span><HeartPulse size={20} />{copy.home.service4Title}</span>
+          <div className="dc-reference-benefits" id="engagements">
+            <span><Truck size={25} aria-hidden="true" /><b>{content.delivery}</b></span>
+            <span><LockKeyhole size={25} aria-hidden="true" /><b>{content.secure}</b></span>
+            <span><Headphones size={25} aria-hidden="true" /><b>{content.support}</b></span>
           </div>
         </div>
-        <div className="dc-hero-visual">
-          <Image src={heroImage} alt="DAWACARE pharmacy bottle, wellness leaves and health products" fill priority sizes="(max-width: 800px) 100vw, 55vw" />
-          <div className="dc-hero-visual-shade" />
-          <div className="dc-hero-brand-note"><span>Your Health...</span><strong>Our Priority</strong><i /></div>
+
+        <div className="dc-reference-hero-art" aria-hidden="true">
+          <span className="dc-hero-orbit dc-hero-orbit-one" />
+          <span className="dc-hero-orbit dc-hero-orbit-two" />
+          <span className="dc-hero-green-wave" />
+          <span className="dc-hero-gold-wave" />
+          <span className="dc-hero-leaf dc-hero-leaf-one" />
+          <span className="dc-hero-leaf dc-hero-leaf-two" />
+          <span className="dc-hero-leaf dc-hero-leaf-three" />
+          <div className="dc-medicine-bottle">
+            <span className="dc-bottle-cap" />
+            <span className="dc-bottle-label">
+              <HeartPulse size={57} strokeWidth={1.55} />
+              <b>DAWA<span>CARE</span></b>
+              <small>PHARMACIE EN LIGNE</small>
+            </span>
+          </div>
+          <div className="dc-capsules">
+            {Array.from({ length: 10 }, (_, index) => <i key={index} />)}
+          </div>
+          <div className="dc-script-message">
+            <span>{content.scriptOne}</span>
+            <b>{content.scriptTwo}</b>
+            <i />
+          </div>
+          <div className="dc-slider-dots"><i /><i /><i /></div>
+          <div className="dc-slider-arrows"><button type="button" aria-label={copy.common.previous}><ArrowLeft size={17} /></button><button type="button" aria-label={copy.common.next}><ArrowRight size={17} /></button></div>
         </div>
       </section>
 
-      <nav className="dc-category-bar" id="dc-categories" aria-label={copy.home.categoriesTitle}>
-        {categoryVisuals.map(({ slug, Icon }) => {
+      <nav className="dc-reference-categories" aria-label={copy.home.categoriesTitle}>
+        {categoryVisuals.map(({ slug, Icon }, index) => {
           const category = categories.find((item) => item.slug === slug);
-          const label = category ? localizeField(category, "name", locale) : slug.replaceAll("-", " ");
+          const label = category ? localizeField(category, "name", locale) : content.categories[index];
           return (
-            <Link href={"/category/" + slug} key={slug}>
-              <Icon size={25} strokeWidth={1.8} />
+            <Link href={`/category/${slug}`} key={slug}>
+              <Icon size={28} strokeWidth={1.8} aria-hidden="true" />
               <span>{label}</span>
             </Link>
           );
         })}
       </nav>
 
-      <section className="dc-promo-grid" aria-label={copy.home.editorialTitle}>
-        {promoCards.map((card, index) => (
-          <Link href={card.href} className={"dc-promo-card dc-promo-" + index} key={card.href}>
-            <Image src={card.image} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" />
-            <span className="dc-promo-overlay" />
-            <span className="dc-promo-copy"><small>{copy.home.editorialTag}</small><b>{card.title}</b><span>{card.body}</span><strong>{card.action}<ArrowRight size={14} /></strong></span>
-          </Link>
-        ))}
+      <section className="dc-reference-promos" aria-label={copy.home.editorialTitle}>
+        <Link href="/shop?featured=true" className="dc-reference-promo dc-promo-sale">
+          <span className="dc-reference-promo-copy">
+            <small>{content.saleUpTo}</small>
+            <b>{content.saleOff}</b>
+            <span>{content.saleBody}</span>
+            <strong>{content.shopNow}<ArrowRight size={14} className="directional-icon" /></strong>
+          </span>
+          <span className="dc-reference-promo-image dc-promo-product-image">
+            <Image src="/images/products/paracetamol-500.jpg" alt="" fill sizes="31vw" />
+          </span>
+        </Link>
+
+        <Link href="/delivery" className="dc-reference-promo dc-promo-delivery">
+          <span className="dc-reference-promo-copy">
+            <small>{content.deliveryBadge}</small>
+            <b>{content.deliveryTitle}</b>
+            <span>{content.deliveryBody}</span>
+          </span>
+          <span className="dc-delivery-truck-art" aria-hidden="true">
+            <i className="dc-truck-box"><HeartPulse size={23} /><b>DAWACARE</b></i>
+            <i className="dc-truck-cabin" />
+            <i className="dc-truck-wheel dc-wheel-one" />
+            <i className="dc-truck-wheel dc-wheel-two" />
+          </span>
+        </Link>
+
+        <Link href="/legal" className="dc-reference-promo dc-promo-genuine">
+          <span className="dc-reference-promo-copy">
+            <BadgeCheck size={35} aria-hidden="true" />
+            <b>{content.genuineTitle}</b>
+            <span>{content.genuineBody}</span>
+            <strong>{content.learnMore}<ArrowRight size={14} className="directional-icon" /></strong>
+          </span>
+          <Stethoscope className="dc-stethoscope-art" size={166} strokeWidth={1.25} aria-hidden="true" />
+        </Link>
       </section>
 
-      {categories.length > 0 ? (
-        <section className="dc-section">
-          <div className="dc-section-heading">
-            <div><span className="dc-kicker">{copy.home.categoriesEyebrow}</span><h2>{copy.home.categoriesTitle}</h2><p>{copy.home.categoriesBody}</p></div>
-            <Link href="/shop" className="dc-view-all">{copy.home.categoriesCta}<ArrowRight size={16} /></Link>
-          </div>
-          <div className="dc-category-cards">
-            {categories.map((category, index) => {
-              const visual = categoryVisuals.find((item) => item.slug === category.slug) ?? categoryVisuals[index % categoryVisuals.length];
-              const image = category.image_url && category.image_url !== "image" && category.image_url.startsWith("/") ? category.image_url : visual.image;
-              return (
-                <Link href={"/category/" + category.slug} className="dc-category-card" key={category.id}>
-                  <span className="dc-category-image"><Image src={image} alt="" fill sizes="(max-width: 700px) 45vw, 18vw" /></span>
-                  <b>{localizeField(category, "name", locale)}</b>
-                  <small>{category.product_count} {copy.common.products}</small>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      ) : null}
-
-      {featured.length > 0 ? (
-        <section className="dc-section dc-products-section">
-          <div className="dc-section-heading">
-            <div><span className="dc-kicker">{copy.home.featuredEyebrow}</span><h2>{copy.home.featuredTitle}</h2><p>{copy.home.featuredBody}</p></div>
-            <Link href="/shop" className="dc-view-all">{copy.home.featuredCta}<ArrowRight size={16} /></Link>
-          </div>
-          <ProductRail label={copy.home.featuredTitle} previousLabel={copy.common.previous} nextLabel={copy.common.next}>
-            {featured.map((product) => <div className="rail-item" key={product.id}><ProductCard product={product} locale={locale} t={t} /></div>)}
+      <section className="dc-reference-products">
+        <div className="dc-reference-products-heading">
+          <h2>{content.bestSellers}<i aria-hidden="true" /></h2>
+          <Link href="/shop">{content.viewAll}<ArrowRight size={17} className="directional-icon" /></Link>
+        </div>
+        {featured.length > 0 ? (
+          <ProductRail label={content.bestSellers} previousLabel={copy.common.previous} nextLabel={copy.common.next}>
+            {featured.map((product) => (
+              <div className="rail-item" key={product.id}>
+                <ProductCard product={product} locale={locale} t={t} />
+              </div>
+            ))}
           </ProductRail>
-        </section>
-      ) : (
-        <section className="dc-empty-catalog"><Pill size={28} /><h2>{t.home.categoriesEmpty}</h2><Link href="/shop">{copy.home.categoriesCta}<ArrowRight size={15} /></Link></section>
-      )}
-
-      {newest.length > 0 ? (
-        <section className="dc-section dc-products-section">
-          <div className="dc-section-heading">
-            <div><span className="dc-kicker">{copy.home.newEyebrow}</span><h2>{copy.home.newTitle}</h2><p>{copy.home.newBody}</p></div>
-            <Link href="/shop?sort=newest" className="dc-view-all">{copy.home.newCta}<ArrowRight size={16} /></Link>
+        ) : (
+          <div className="dc-reference-empty">
+            <Pill size={25} aria-hidden="true" />
+            <p>{t.home.categoriesEmpty}</p>
+            <Link href="/shop">{content.viewAll}</Link>
           </div>
-          <ProductRail label={copy.home.newTitle} previousLabel={copy.common.previous} nextLabel={copy.common.next}>
-            {newest.map((product) => <div className="rail-item" key={product.id}><ProductCard product={product} locale={locale} t={t} /></div>)}
-          </ProductRail>
-        </section>
-      ) : null}
-
-      <section className="dc-assurance" id="dc-commitments">
-        <div><ShieldCheck size={25} /><span><b>{copy.home.safety1Title}</b><small>{copy.home.safety1Body}</small></span></div>
-        <div><Truck size={25} /><span><b>{copy.home.service2Title}</b><small>{copy.home.service2Body}</small></span></div>
-        <div><HeartPulse size={25} /><span><b>{copy.home.service4Title}</b><small>{copy.home.service4Body}</small></span></div>
+        )}
       </section>
     </main>
   );
