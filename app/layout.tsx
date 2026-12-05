@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./app.css";
 import "./storefront-enhancements.css";
+import "./storefront-background.css";
 
 import { siteUrl } from "@/lib/env";
 import { isRtl } from "@/lib/i18n/config";
