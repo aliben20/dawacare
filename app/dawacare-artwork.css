@@ -1,0 +1,155 @@
+/* Artwork and shared presentation details for the DawaCare reference pages. */
+.dc-reference-hero {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, .97) 0%, rgba(251, 252, 247, .9) 50%, rgba(246, 248, 234, .72) 100%),
+    url("/images/dawacare-botanical-pattern.svg") center / cover no-repeat;
+}
+
+.dc-reference-hero-art::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: min(31vw, 330px);
+  aspect-ratio: 1;
+  inset-inline-end: -4%;
+  inset-block-start: 4%;
+  background: url("/images/dawacare-care-cross.svg") center / contain no-repeat;
+  opacity: .15;
+  pointer-events: none;
+}
+
+.dc-reference-hero-copy,
+.dc-reference-hero-art > * {
+  position: relative;
+}
+
+.dc-reference-hero-art > * {
+  z-index: 2;
+}
+
+.dc-about-hero {
+  background:
+    linear-gradient(120deg, rgba(251, 250, 245, .96), rgba(244, 248, 244, .88) 58%, rgba(238, 246, 241, .78)),
+    url("/images/dawacare-botanical-pattern.svg") center / cover no-repeat;
+}
+
+.dc-about-mission {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.dc-about-mission::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 230px;
+  aspect-ratio: 1;
+  inset-inline-end: -74px;
+  inset-block-start: -70px;
+  background: url("/images/dawacare-care-cross.svg") center / contain no-repeat;
+  opacity: .12;
+  transform: rotate(-8deg);
+}
+
+.dc-about-page .dc-reference-kicker > span {
+  display: block;
+  width: 55px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--dc-ref-gold, #d6a83f);
+}
+
+.dc-reference-button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding-inline: 28px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  transition: transform .16s ease, box-shadow .16s ease, color .16s ease, background-color .16s ease;
+}
+
+.dc-reference-button-primary {
+  color: #fff;
+  background: var(--dc-ref-green, #00543d);
+  box-shadow: 0 10px 22px rgba(0, 84, 61, .17);
+}
+
+.dc-reference-button-secondary {
+  color: var(--dc-ref-green-dark, #003d2d);
+  border-color: var(--dc-ref-gold, #d6a83f);
+  background: rgba(255, 255, 255, .9);
+}
+
+.dc-reference-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 28px rgba(0, 61, 45, .16);
+}
+
+.dc-reference-section-heading {
+  display: grid;
+  grid-template-columns: minmax(24px, 72px) auto 1fr;
+  align-items: center;
+  gap: 16px;
+  color: var(--dc-ref-green-dark, #003d2d);
+}
+
+.dc-reference-section-heading > span {
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--dc-ref-gold, #d6a83f), rgba(214, 168, 63, .16));
+}
+
+.dc-reference-section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.7vw, 2.35rem);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+html[dir="rtl"] .dc-reference-section-heading > span {
+  background: linear-gradient(270deg, var(--dc-ref-gold, #d6a83f), rgba(214, 168, 63, .16));
+}
+
+@media (max-width: 760px) {
+  .dc-reference-hero {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .98), rgba(247, 250, 241, .84)),
+      url("/images/dawacare-botanical-pattern.svg") 62% center / auto 100% no-repeat;
+  }
+
+  .dc-reference-hero-art::after {
+    width: 230px;
+    inset-inline-end: -55px;
+    opacity: .12;
+  }
+
+  .dc-reference-section-heading {
+    grid-template-columns: 34px 1fr;
+    gap: 11px;
+  }
+
+  .dc-reference-section-heading > span:last-child {
+    display: none;
+  }
+
+  .dc-reference-section-heading h2 {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-reference-button {
+    transition: none;
+  }
+
+  .dc-reference-button:hover {
+    transform: none;
+  }
+}
