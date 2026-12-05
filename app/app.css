@@ -858,11 +858,29 @@ html[lang="ar"] .product-price-lg {
   height: 46px;
 }
 .qty-control button {
+  display: grid;
+  place-items: center;
   width: 34px;
   height: 100%;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--emerald);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.qty-control button svg {
+  width: 15px;
+  height: 15px;
+}
+.qty-control button:hover:not(:disabled) {
+  background: #f3f7f2;
+}
+.qty-control button:active:not(:disabled) {
+  background: #e8f0e7;
+}
+.qty-control button:disabled {
+  color: #b8c1b9;
+  cursor: not-allowed;
 }
 .qty-control input {
   width: 38px;
@@ -872,6 +890,10 @@ html[lang="ar"] .product-price-lg {
   background: transparent;
   outline: 0;
   -moz-appearance: textfield;
+}
+.qty-control input:focus-visible {
+  outline: 2px solid var(--dc-focus);
+  outline-offset: -2px;
 }
 .qty-control input::-webkit-outer-spin-button,
 .qty-control input::-webkit-inner-spin-button {
@@ -960,10 +982,11 @@ html[lang="ar"] .product-price-lg {
   margin-top: 9px;
 }
 .cart-item-controls .qty-control {
-  height: 30px;
+  height: 40px;
 }
 .cart-item-controls .qty-control button {
-  width: 26px;
+  width: 40px;
+  min-width: 40px;
 }
 .cart-line-total {
   font: 700 14px Manrope, sans-serif;
