@@ -342,3 +342,134 @@ html[dir="rtl"] .dc-hero-leaf::after { left:auto; right:50%; transform:rotate(-5
   .dc-reference-primary,
   .dc-reference-secondary { transition:none; }
 }
+
+
+/* Final landing-page visual polish based on the DAWACARE reference. */
+.dc-store-header .header-main-inner {
+  min-height: 84px;
+}
+.dc-store-header .header-subnav-inner {
+  min-height: 55px;
+}
+.dc-reference-hero {
+  min-height: 390px;
+}
+.dc-reference-hero-art {
+  min-height: 390px;
+}
+.dc-reference-hero-photo {
+  position: absolute;
+  z-index: 5;
+  inset-inline-start: 5%;
+  inset-block-end: -44px;
+  display: block;
+  width: auto;
+  height: 470px;
+  max-width: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(5, 47, 37, .14));
+  pointer-events: none;
+  user-select: none;
+}
+.dc-script-message {
+  z-index: 8;
+  inset-inline-end: 5%;
+  top: 68px;
+  width: 240px;
+  font-family: "Segoe Script", "Brush Script MT", cursive;
+  font-style: italic;
+}
+.dc-script-message span,
+.dc-script-message b {
+  font-size: clamp(34px, 2.8vw, 49px);
+  line-height: .94;
+  letter-spacing: -1.5px;
+}
+html[lang="ar"] .dc-script-message {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-style: normal;
+  transform: rotate(-2deg);
+}
+html[lang="ar"] .dc-script-message span,
+html[lang="ar"] .dc-script-message b {
+  font-size: clamp(24px, 2.1vw, 34px);
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.dc-reference-categories {
+  min-height: 92px;
+}
+.dc-reference-promos {
+  gap: 14px;
+}
+.dc-reference-promo {
+  min-height: 148px;
+}
+
+@media (max-width: 1260px) {
+  .dc-store-header .header-main-inner {
+    min-height: 82px;
+    gap: 16px;
+  }
+  .dc-reference-hero-photo {
+    height: 435px;
+    inset-inline-start: 2%;
+    max-width: 82%;
+  }
+  .dc-script-message {
+    inset-inline-end: 1%;
+    width: 205px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .dc-reference-hero {
+    min-height: 380px;
+  }
+  .dc-reference-hero-art {
+    min-height: 380px;
+  }
+  .dc-reference-hero-photo {
+    height: 420px;
+    inset-inline-start: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .dc-store-header .header-main-inner {
+    min-height: 72px;
+  }
+  .dc-reference-hero {
+    min-height: 0;
+  }
+  .dc-reference-hero-art {
+    min-height: 340px;
+  }
+  .dc-reference-hero-photo {
+    height: 420px;
+    max-width: 86%;
+    inset-inline-start: 50%;
+    inset-block-end: -55px;
+    transform: translateX(-50%);
+  }
+  html[dir="rtl"] .dc-reference-hero-photo {
+    transform: translateX(50%);
+  }
+  .dc-script-message {
+    display: none;
+  }
+  .dc-reference-promos {
+    gap: 11px;
+  }
+}
+
+@media (max-width: 430px) {
+  .dc-reference-hero-art {
+    min-height: 315px;
+  }
+  .dc-reference-hero-photo {
+    height: 390px;
+    max-width: 92%;
+    inset-block-end: -65px;
+  }
+}
