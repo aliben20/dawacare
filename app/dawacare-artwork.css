@@ -5,10 +5,14 @@
     url("/images/dawacare-botanical-pattern.svg") center / cover no-repeat;
 }
 
+.dc-reference-hero-art {
+  isolation: isolate;
+}
+
 .dc-reference-hero-art::after {
   content: "";
   position: absolute;
-  z-index: 1;
+  z-index: -1;
   width: min(31vw, 330px);
   aspect-ratio: 1;
   inset-inline-end: -4%;
@@ -16,15 +20,6 @@
   background: url("/images/dawacare-care-cross.svg") center / contain no-repeat;
   opacity: .15;
   pointer-events: none;
-}
-
-.dc-reference-hero-copy,
-.dc-reference-hero-art > * {
-  position: relative;
-}
-
-.dc-reference-hero-art > * {
-  z-index: 2;
 }
 
 .dc-about-hero {
