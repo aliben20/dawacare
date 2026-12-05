@@ -33,7 +33,12 @@ export function AddToCartButton({
 
   if (!product.in_stock) {
     return (
-      <button type="button" className="button button-dark" disabled>
+      <button
+        type="button"
+        className="button button-dark"
+        disabled
+        aria-label={`${product.displayName}: ${outOfStockLabel}`}
+      >
         {outOfStockLabel}
       </button>
     );
@@ -43,6 +48,7 @@ export function AddToCartButton({
     <button
       type="button"
       className="button button-dark"
+      aria-label={`${addLabel}: ${product.displayName}`}
       onClick={() => {
         addItem({
           productId: product.id,
@@ -56,8 +62,8 @@ export function AddToCartButton({
         timer.current = setTimeout(() => setAdded(false), 1800);
       }}
     >
-      {added ? <Check size={15} /> : <Plus size={15} />}
-      {added ? addedLabel : addLabel}
+      {added ? <Check size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
+      <span aria-live="polite">{added ? addedLabel : addLabel}</span>
     </button>
   );
 }

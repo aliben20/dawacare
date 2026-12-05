@@ -37,22 +37,27 @@ export function ProductPurchase({
 
   if (!product.in_stock) {
     return (
-      <button type="button" className="button button-dark" disabled>
+      <button
+        type="button"
+        className="button button-dark"
+        disabled
+        aria-label={`${displayName}: ${outOfStockLabel}`}
+      >
         {outOfStockLabel}
       </button>
     );
   }
 
   return (
-    <div>
+    <div className="product-purchase">
       <div className="product-buy">
         <div className="qty-control">
           <button
             type="button"
-            aria-label="Diminuer"
+            aria-label={`${t.quantity}: −`}
             onClick={() => setQuantity((value) => Math.max(1, value - 1))}
           >
-            <Minus size={14} />
+            <Minus size={14} aria-hidden="true" />
           </button>
           <label className="sr-only" htmlFor="product-quantity">
             {t.quantity}
@@ -60,6 +65,7 @@ export function ProductPurchase({
           <input
             id="product-quantity"
             type="number"
+            inputMode="numeric"
             min={1}
             max={50}
             value={quantity}
@@ -69,15 +75,16 @@ export function ProductPurchase({
           />
           <button
             type="button"
-            aria-label="Augmenter"
+            aria-label={`${t.quantity}: +`}
             onClick={() => setQuantity((value) => Math.min(50, value + 1))}
           >
-            <Plus size={14} />
+            <Plus size={14} aria-hidden="true" />
           </button>
         </div>
         <button
           type="button"
           className="button button-dark"
+          aria-label={`${addLabel}: ${displayName}`}
           onClick={() => {
             addItem(
               {
@@ -94,13 +101,13 @@ export function ProductPurchase({
             timer.current = setTimeout(() => setAdded(false), 2500);
           }}
         >
-          {added ? <Check size={16} /> : <Plus size={16} />}
-          {added ? addedLabel : addLabel}
+          {added ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
+          <span aria-live="polite">{added ? addedLabel : addLabel}</span>
         </button>
       </div>
       {added ? (
-        <Link href="/cart" className="text-link" style={{ marginTop: 12, fontSize: 11 }}>
-          <ShoppingBag size={14} /> {viewCartLabel}
+        <Link href="/cart" className="text-link product-view-cart">
+          <ShoppingBag size={14} aria-hidden="true" /> {viewCartLabel}
         </Link>
       ) : null}
     </div>
