@@ -205,6 +205,36 @@ export default async function HomePage() {
           <div className="dc-slider-dots"><i /><i /><i /></div>
           <div className="dc-slider-arrows"><button type="button" aria-label={copy.common.previous}><ArrowLeft size={17} /></button><button type="button" aria-label={copy.common.next}><ArrowRight size={17} /></button></div>
         </div>
+      </section>
+
+      <nav className="dc-reference-categories" aria-label={copy.home.categoriesTitle}>
+        {categoryVisuals.map(({ slug, Icon }, index) => {
+          const category = categories.find((item) => item.slug === slug);
+          const label = category ? localizeField(category, "name", locale) : content.categories[index];
+          return (
+            <Link href={`/category/${slug}`} key={slug}>
+              <Icon size={28} strokeWidth={1.8} aria-hidden="true" />
+              <span>{label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      <section className="dc-reference-promos" aria-label={copy.home.editorialTitle}>
+        <Link href="/shop?featured=true" className="dc-reference-promo dc-promo-sale">
+          <span className="dc-reference-promo-copy">
+            <small>{content.saleUpTo}</small>
+            <b>{content.saleOff}</b>
+            <span>{content.saleBody}</span>
+            <strong>{content.shopNow}<ArrowRight size={14} className="directional-icon" /></strong>
+          </span>
+          <span className="dc-reference-promo-image dc-promo-product-image">
+            <Image src="/images/products/paracetamol-500.jpg" alt="" fill sizes="31vw" />
+          </span>
+        </Link>
+
+        <Link href="/delivery" className="dc-reference-promo dc-promo-delivery">
+          <span className="dc-reference-promo-copy">
             <small>{content.deliveryBadge}</small>
             <b>{content.deliveryTitle}</b>
             <span>{content.deliveryBody}</span>
