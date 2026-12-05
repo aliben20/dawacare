@@ -6,6 +6,7 @@ import "./storefront-enhancements.css";
 import "./storefront-background.css";
 import "./reference-homepage.css";
 import "./about-page.css";
+import "./dawacare-artwork.css";
 
 import { siteUrl } from "@/lib/env";
 import { isRtl } from "@/lib/i18n/config";
