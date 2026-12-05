@@ -736,3 +736,68 @@ html[dir="rtl"] .dc-truck-box {
     max-width: 88%;
   }
 }
+
+
+/* Landscape hero composition: full-width art in the right-hand panel, live text remains HTML. */
+.dc-reference-hero-art {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.dc-reference-hero-art::before {
+  display: none;
+}
+.dc-reference-hero-art > .dc-hero-orbit,
+.dc-reference-hero-art > .dc-hero-green-wave,
+.dc-reference-hero-art > .dc-hero-gold-wave {
+  display: none;
+}
+.dc-reference-hero-photo {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  transform: none;
+  border-radius: 0;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  pointer-events: none;
+  user-select: none;
+}
+.dc-script-message {
+  z-index: 8;
+  inset-inline-end: 4%;
+  top: 68px;
+}
+@media (max-width: 1260px) {
+  .dc-reference-hero-photo {
+    object-position: center;
+  }
+}
+@media (max-width: 760px) {
+  .dc-reference-hero-art {
+    min-height: 340px;
+  }
+  .dc-reference-hero-photo {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: 34% center;
+    transform: none;
+  }
+}
+@media (max-width: 430px) {
+  .dc-reference-hero-art {
+    min-height: 315px;
+  }
+  .dc-reference-hero-photo {
+    object-position: 34% center;
+  }
+}
