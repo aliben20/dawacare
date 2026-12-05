@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 import "./globals.css";
 import "./app.css";
+import "./storefront-enhancements.css";
 
 import { isRtl } from "@/lib/i18n/config";
 import { getLocale } from "@/lib/i18n/server";
