@@ -189,20 +189,14 @@ export default async function HomePage() {
           <span className="dc-hero-orbit dc-hero-orbit-two" />
           <span className="dc-hero-green-wave" />
           <span className="dc-hero-gold-wave" />
-          <span className="dc-hero-leaf dc-hero-leaf-one" />
-          <span className="dc-hero-leaf dc-hero-leaf-two" />
-          <span className="dc-hero-leaf dc-hero-leaf-three" />
-          <div className="dc-medicine-bottle">
-            <span className="dc-bottle-cap" />
-            <span className="dc-bottle-label">
-              <HeartPulse size={57} strokeWidth={1.55} />
-              <b>DAWA<span>CARE</span></b>
-              <small>PHARMACIE EN LIGNE</small>
-            </span>
-          </div>
-          <div className="dc-capsules">
-            {Array.from({ length: 10 }, (_, index) => <i key={index} />)}
-          </div>
+          <Image
+            src="/images/dawacare-home-hero-art.webp"
+            alt=""
+            width={475}
+            height={715}
+            priority
+            className="dc-reference-hero-photo"
+          />
           <div className="dc-script-message">
             <span>{content.scriptOne}</span>
             <b>{content.scriptTwo}</b>
@@ -211,36 +205,6 @@ export default async function HomePage() {
           <div className="dc-slider-dots"><i /><i /><i /></div>
           <div className="dc-slider-arrows"><button type="button" aria-label={copy.common.previous}><ArrowLeft size={17} /></button><button type="button" aria-label={copy.common.next}><ArrowRight size={17} /></button></div>
         </div>
-      </section>
-
-      <nav className="dc-reference-categories" aria-label={copy.home.categoriesTitle}>
-        {categoryVisuals.map(({ slug, Icon }, index) => {
-          const category = categories.find((item) => item.slug === slug);
-          const label = category ? localizeField(category, "name", locale) : content.categories[index];
-          return (
-            <Link href={`/category/${slug}`} key={slug}>
-              <Icon size={28} strokeWidth={1.8} aria-hidden="true" />
-              <span>{label}</span>
-            </Link>
-          );
-        })}
-      </nav>
-
-      <section className="dc-reference-promos" aria-label={copy.home.editorialTitle}>
-        <Link href="/shop?featured=true" className="dc-reference-promo dc-promo-sale">
-          <span className="dc-reference-promo-copy">
-            <small>{content.saleUpTo}</small>
-            <b>{content.saleOff}</b>
-            <span>{content.saleBody}</span>
-            <strong>{content.shopNow}<ArrowRight size={14} className="directional-icon" /></strong>
-          </span>
-          <span className="dc-reference-promo-image dc-promo-product-image">
-            <Image src="/images/products/paracetamol-500.jpg" alt="" fill sizes="31vw" />
-          </span>
-        </Link>
-
-        <Link href="/delivery" className="dc-reference-promo dc-promo-delivery">
-          <span className="dc-reference-promo-copy">
             <small>{content.deliveryBadge}</small>
             <b>{content.deliveryTitle}</b>
             <span>{content.deliveryBody}</span>
