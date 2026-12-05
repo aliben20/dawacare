@@ -66,6 +66,14 @@ const pageCopy: Record<Locale, {
   learnMore: string;
   bestSellers: string;
   viewAll: string;
+  departmentsTitle: string;
+  departmentsBody: string;
+  newArrivalsTitle: string;
+  whyTitle: string;
+  whyBody: string;
+  deliveryDetail: string;
+  secureDetail: string;
+  supportDetail: string;
 }> = {
   fr: {
     heroEyebrow: "DAWACARE",
@@ -91,7 +99,15 @@ const pageCopy: Record<Locale, {
     genuineBody: "Votre confiance est notre priorité",
     learnMore: "En savoir plus",
     bestSellers: "Nos meilleures ventes",
-    viewAll: "Voir tous les produits"
+    viewAll: "Voir tous les produits",
+    departmentsTitle: "Explorez nos univers",
+    departmentsBody: "Des essentiels de santé, de soin et de bien-être réunis au même endroit.",
+    newArrivalsTitle: "Les nouveautés",
+    whyTitle: "Une expérience pharmacie plus sereine",
+    whyBody: "Les bons produits, des informations claires et une équipe à votre écoute.",
+    deliveryDetail: "Consultez les frais et délais indicatifs selon votre destination avant de confirmer votre commande.",
+    secureDetail: "Retrouvez les moyens de paiement proposés au moment de valider votre commande.",
+    supportDetail: "Contactez la pharmacie pour vos questions sur les produits ou la livraison."
   },
   ar: {
     heroEyebrow: "DAWACARE",
@@ -117,7 +133,15 @@ const pageCopy: Record<Locale, {
     genuineBody: "ثقتكم هي أولويتنا",
     learnMore: "اعرف المزيد",
     bestSellers: "الأكثر مبيعًا",
-    viewAll: "عرض كل المنتجات"
+    viewAll: "عرض كل المنتجات",
+    departmentsTitle: "اكتشفوا أقسامنا",
+    departmentsBody: "مستلزمات الصحة والعناية والراحة اليومية في مكان واحد.",
+    newArrivalsTitle: "وصل حديثًا",
+    whyTitle: "تجربة صيدلية أكثر راحة",
+    whyBody: "منتجات مختارة ومعلومات واضحة وفريق يستمع إلى احتياجاتكم.",
+    deliveryDetail: "اطّلع على رسوم ومدة التوصيل التقديرية حسب وجهتك قبل تأكيد الطلب.",
+    secureDetail: "راجع وسائل الدفع المتاحة عند إتمام طلبك.",
+    supportDetail: "تواصل مع الصيدلية للمساعدة بشأن المنتجات أو التوصيل."
   },
   en: {
     heroEyebrow: "DAWACARE",
@@ -143,7 +167,15 @@ const pageCopy: Record<Locale, {
     genuineBody: "Your trust is our priority",
     learnMore: "Learn More",
     bestSellers: "Our Best Sellers",
-    viewAll: "View All Products"
+    viewAll: "View All Products",
+    departmentsTitle: "Explore our departments",
+    departmentsBody: "Health, care and everyday wellness essentials, all in one place.",
+    newArrivalsTitle: "Just arrived",
+    whyTitle: "A more reassuring pharmacy experience",
+    whyBody: "Thoughtful product choices, clear information and a team ready to help.",
+    deliveryDetail: "Check indicative delivery fees and times for your destination before confirming your order.",
+    secureDetail: "Review the payment methods available for your order at checkout.",
+    supportDetail: "Contact the pharmacy team for help with products or delivery."
   }
 };
 
@@ -151,13 +183,18 @@ export default async function HomePage() {
   const { locale, t } = await getDictionary();
   const copy = getStorefrontCopy(locale);
   const content = pageCopy[locale];
-  const [categoriesResult, featuredResult] = await Promise.all([
+  const [categoriesResult, featuredResult, newestResult] = await Promise.all([
     getStorefrontCategories(),
-    searchStorefrontProducts({ featured: true, limit: 8 })
+    searchStorefrontProducts({ featured: true, limit: 8 }),
+    searchStorefrontProducts({ sort: "newest", limit: 12 })
   ]);
 
   const categories = categoriesResult.status === "ok" ? categoriesResult.data.slice(0, 6) : [];
   const featured = featuredResult.status === "ok" ? featuredResult.data.products.slice(0, 8) : [];
+  const featuredIds = new Set(featured.map((product) => product.id));
+  const newArrivals = newestResult.status === "ok"
+    ? newestResult.data.products.filter((product) => !featuredIds.has(product.id)).slice(0, 4)
+    : [];
 
   return (
     <main className="dc-reference-home">
@@ -254,6 +291,45 @@ export default async function HomePage() {
         </Link>
       </section>
 
+      <section className="dc-home-departments" aria-labelledby="dc-home-departments-title">
+        <div className="dc-home-section-heading">
+          <div>
+            <span className="dc-home-eyebrow">DAWACARE</span>
+            <h2 id="dc-home-departments-title">{content.departmentsTitle}</h2>
+            <p>{content.departmentsBody}</p>
+          </div>
+          <Link href="/shop">{content.viewAll}<ArrowRight size={18} className="directional-icon" /></Link>
+        </div>
+        <div className="dc-home-department-grid">
+          {categories.map((category) => {
+            const visual = categoryVisuals.find((item) => item.slug === category.slug);
+            const Icon = visual?.Icon ?? Pill;
+            const label = localizeField(category, "name", locale);
+            const description = localizeField(category, "description", locale);
+            const imageUrl = typeof category.image_url === "string" && category.image_url.startsWith("/")
+              ? category.image_url
+              : null;
+            return (
+              <Link href={`/category/${category.slug}`} className="dc-home-department-card" key={category.id}>
+                <span className="dc-home-department-image">
+                  {imageUrl ? (
+                    <Image src={imageUrl} alt="" fill sizes="(max-width: 650px) 50vw, (max-width: 1100px) 33vw, 20vw" />
+                  ) : (
+                    <Icon size={42} strokeWidth={1.35} aria-hidden="true" />
+                  )}
+                  <i aria-hidden="true" />
+                </span>
+                <span className="dc-home-department-copy">
+                  <b>{label}</b>
+                  <small>{description}</small>
+                </span>
+                <ArrowRight size={18} className="dc-home-department-arrow directional-icon" aria-hidden="true" />
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="dc-reference-products">
         <div className="dc-reference-products-heading">
           <h2>{content.bestSellers}<i aria-hidden="true" /></h2>
@@ -274,6 +350,45 @@ export default async function HomePage() {
             <Link href="/shop">{content.viewAll}</Link>
           </div>
         )}
+
+      </section>
+
+      {newArrivals.length > 0 ? (
+        <section className="dc-reference-products dc-reference-new-arrivals" aria-labelledby="dc-new-arrivals-title">
+          <div className="dc-reference-products-heading">
+            <h2 id="dc-new-arrivals-title">{content.newArrivalsTitle}<i aria-hidden="true" /></h2>
+            <Link href="/shop?sort=newest">{content.viewAll}<ArrowRight size={17} className="directional-icon" /></Link>
+          </div>
+          <ProductRail label={content.newArrivalsTitle} previousLabel={copy.common.previous} nextLabel={copy.common.next}>
+            {newArrivals.map((product) => (
+              <div className="rail-item" key={product.id}>
+                <ProductCard product={product} locale={locale} t={t} />
+              </div>
+            ))}
+          </ProductRail>
+        </section>
+      ) : null}
+
+      <section className="dc-home-confidence" aria-labelledby="dc-home-confidence-title">
+        <div className="dc-home-confidence-intro">
+          <span className="dc-home-eyebrow">DAWACARE</span>
+          <h2 id="dc-home-confidence-title">{content.whyTitle}</h2>
+          <p>{content.whyBody}</p>
+        </div>
+        <div className="dc-home-confidence-grid">
+          <article>
+            <span className="dc-home-confidence-icon"><Truck size={27} aria-hidden="true" /></span>
+            <div><h3>{content.delivery}</h3><p>{content.deliveryDetail}</p></div>
+          </article>
+          <article>
+            <span className="dc-home-confidence-icon"><LockKeyhole size={27} aria-hidden="true" /></span>
+            <div><h3>{content.secure}</h3><p>{content.secureDetail}</p></div>
+          </article>
+          <article>
+            <span className="dc-home-confidence-icon"><Headphones size={27} aria-hidden="true" /></span>
+            <div><h3>{content.support}</h3><p>{content.supportDetail}</p></div>
+          </article>
+        </div>
       </section>
     </main>
   );
