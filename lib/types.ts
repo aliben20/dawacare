@@ -102,6 +102,8 @@ export interface StorefrontProduct {
   image_url: string | null;
   image_alt: string | null;
   created_at: string;
+  /** Computed in the data layer: created within the new-arrival window. */
+  is_new: boolean;
 }
 
 export interface StorefrontCategory {

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Pill } from "lucide-react";
-import { useSyncExternalStore } from "react";
 
 import { AddToCartButton } from "@/components/store/add-to-cart-button";
 import { formatDzd } from "@/lib/format";
@@ -27,15 +26,9 @@ export function ProductCard({
   const name = localizeField(product, "name", locale);
   const category = localizeField(product, "category_name", locale);
   const description = localizeField(product, "short_description", locale);
-  const createdAt = new Date(product.created_at).getTime();
-  const now = useSyncExternalStore(
-    () => () => {},
-    () => Date.now()
-  );
-  const isRecent = Number.isFinite(createdAt) && now - createdAt <= 30 * 24 * 60 * 60 * 1000;
   const merchandisingBadge = product.is_featured
     ? badgeCopy[locale].featured
-    : isRecent
+    : product.is_new
       ? badgeCopy[locale].recent
       : null;
 

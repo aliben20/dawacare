@@ -12,6 +12,7 @@ import type {
   StorefrontProduct,
   Wilaya
 } from "@/lib/demo/types";
+import { isNewArrival } from "@/lib/storefront/new-arrivals";
 
 const DEMO_WHATSAPP = "213000000000"; // intentionally invalid — configured in production settings
 
@@ -230,6 +231,18 @@ export const DEMO_CATEGORIES: StorefrontCategory[] = [
 // ---------------------------------------------------------------------------
 
 const CREATED = "2026-01-15T09:00:00.000Z";
+const NEW_ARRIVAL_COUNT = 8;
+
+/**
+ * Preview mode needs recent dates so the "newest" sort and the "Nouveau"
+ * badge have something to show. The last NEW_ARRIVAL_COUNT seeds get
+ * staggered dates inside the new-arrival window; the rest keep CREATED.
+ */
+function demoCreatedAt(index: number): string {
+  const daysAgo = SEEDS.length - index;
+  if (daysAgo > NEW_ARRIVAL_COUNT) return CREATED;
+  return new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000).toISOString();
+}
 
 interface DemoProductSeed {
   id: string;
@@ -625,8 +638,9 @@ const SEEDS: DemoProductSeed[] = [
   }
 ];
 
-export const DEMO_PRODUCTS: StorefrontProduct[] = SEEDS.map((seed) => {
+export const DEMO_PRODUCTS: StorefrontProduct[] = SEEDS.map((seed, index) => {
   const category = DEMO_CATEGORIES.find((entry) => entry.slug === seed.categorySlug);
+  const createdAt = demoCreatedAt(index);
   return {
     id: seed.id,
     slug: seed.slug,
@@ -651,7 +665,8 @@ export const DEMO_PRODUCTS: StorefrontProduct[] = SEEDS.map((seed) => {
     in_stock: seed.inStock ?? true,
     image_url: seed.image,
     image_alt: seed.nameFr,
-    created_at: CREATED
+    created_at: createdAt,
+    is_new: isNewArrival(createdAt)
   };
 });
 

@@ -12,6 +12,7 @@ import {
   demoSearchProducts
 } from "@/lib/demo/catalog";
 import { isSupabaseConfigured } from "@/lib/env";
+import { isNewArrival } from "@/lib/storefront/new-arrivals";
 import { isMissingSchemaError } from "@/lib/supabase/errors";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type {
@@ -169,6 +170,7 @@ export async function searchStorefrontProducts(options: {
       slug: String(row.slug),
       category_slug: String(row.category_slug),
       price_dzd: Number(row.price_dzd),
+      is_new: isNewArrival(row.created_at),
       total_count: undefined
     })) as StorefrontProduct[];
 
@@ -212,7 +214,8 @@ export async function getStorefrontProduct(slug: string): Promise<QueryState<Sto
         ...data,
         slug: String(data.slug),
         category_slug: String(data.category_slug),
-        price_dzd: Number(data.price_dzd)
+        price_dzd: Number(data.price_dzd),
+        is_new: isNewArrival(data.created_at)
       } as StorefrontProduct
     };
   } catch {
@@ -238,7 +241,8 @@ export async function getRelatedProducts(
       ...row,
       slug: String(row.slug),
       category_slug: String(row.category_slug),
-      price_dzd: Number(row.price_dzd)
+      price_dzd: Number(row.price_dzd),
+      is_new: isNewArrival(row.created_at)
     })) as StorefrontProduct[];
   } catch {
     return [];
