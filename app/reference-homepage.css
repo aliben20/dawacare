@@ -344,57 +344,13 @@ html[dir="rtl"] .dc-hero-leaf::after { left:auto; right:50%; transform:rotate(-5
 }
 
 
-/* Final landing-page visual polish based on the DAWACARE reference. */
+
+/* Header and landing-page proportions; hero composition is defined once below. */
 .dc-store-header .header-main-inner {
   min-height: 84px;
 }
 .dc-store-header .header-subnav-inner {
   min-height: 55px;
-}
-.dc-reference-hero {
-  min-height: 390px;
-}
-.dc-reference-hero-art {
-  min-height: 390px;
-}
-.dc-reference-hero-photo {
-  position: absolute;
-  z-index: 5;
-  inset-inline-start: 5%;
-  inset-block-end: -44px;
-  display: block;
-  width: auto;
-  height: 470px;
-  max-width: 78%;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 24px rgba(5, 47, 37, .14));
-  pointer-events: none;
-  user-select: none;
-}
-.dc-script-message {
-  z-index: 8;
-  inset-inline-end: 5%;
-  top: 68px;
-  width: 240px;
-  font-family: "Segoe Script", "Brush Script MT", cursive;
-  font-style: italic;
-}
-.dc-script-message span,
-.dc-script-message b {
-  font-size: clamp(34px, 2.8vw, 49px);
-  line-height: .94;
-  letter-spacing: -1.5px;
-}
-html[lang="ar"] .dc-script-message {
-  font-family: "IBM Plex Sans Arabic", sans-serif;
-  font-style: normal;
-  transform: rotate(-2deg);
-}
-html[lang="ar"] .dc-script-message span,
-html[lang="ar"] .dc-script-message b {
-  font-size: clamp(24px, 2.1vw, 34px);
-  letter-spacing: 0;
-  line-height: 1.2;
 }
 .dc-reference-categories {
   min-height: 92px;
@@ -405,76 +361,137 @@ html[lang="ar"] .dc-script-message b {
 .dc-reference-promo {
   min-height: 148px;
 }
-
 @media (max-width: 1260px) {
   .dc-store-header .header-main-inner {
     min-height: 82px;
     gap: 16px;
   }
-  .dc-reference-hero-photo {
-    height: 435px;
-    inset-inline-start: 2%;
-    max-width: 82%;
-  }
-  .dc-script-message {
-    inset-inline-end: 1%;
-    width: 205px;
-  }
 }
-
-@media (max-width: 1050px) {
-  .dc-reference-hero {
-    min-height: 380px;
-  }
-  .dc-reference-hero-art {
-    min-height: 380px;
-  }
-  .dc-reference-hero-photo {
-    height: 420px;
-    inset-inline-start: 0;
-  }
-}
-
 @media (max-width: 760px) {
   .dc-store-header .header-main-inner {
     min-height: 72px;
-  }
-  .dc-reference-hero {
-    min-height: 0;
-  }
-  .dc-reference-hero-art {
-    min-height: 340px;
-  }
-  .dc-reference-hero-photo {
-    height: 420px;
-    max-width: 86%;
-    inset-inline-start: 50%;
-    inset-block-end: -55px;
-    transform: translateX(-50%);
-  }
-  html[dir="rtl"] .dc-reference-hero-photo {
-    transform: translateX(50%);
-  }
-  .dc-script-message {
-    display: none;
   }
   .dc-reference-promos {
     gap: 11px;
   }
 }
 
-@media (max-width: 430px) {
+/* Single source of truth for the landscape homepage hero scene. */
+.dc-reference-hero-art {
+  position: relative;
+  min-width: 0;
+  min-height: 390px;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f5f7ed;
+}
+.dc-reference-hero-art::before,
+.dc-reference-hero-art > .dc-hero-orbit,
+.dc-reference-hero-art > .dc-hero-green-wave,
+.dc-reference-hero-art > .dc-hero-gold-wave {
+  display: none;
+}
+.dc-reference-hero-photo {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  pointer-events: none;
+  user-select: none;
+}
+.dc-script-message {
+  position: absolute;
+  z-index: 3;
+  top: 68px;
+  inset-inline-end: 3.5%;
+  width: 31%;
+  max-width: 245px;
+  color: var(--dc-ref-green);
+  text-align: center;
+  font-family: "Segoe Script", "Brush Script MT", cursive;
+  font-style: italic;
+}
+.dc-script-message span,
+.dc-script-message b {
+  display: block;
+  font-size: clamp(27px, 2.65vw, 45px);
+  line-height: .96;
+  letter-spacing: -1.2px;
+}
+.dc-script-message i {
+  display: block;
+  width: 68%;
+  height: 10px;
+  margin: 10px auto 0;
+  border-top: 3px solid var(--dc-ref-gold);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+.dc-slider-dots,
+.dc-slider-arrows {
+  position: absolute;
+  z-index: 5;
+}
+@media (max-width: 1260px) {
   .dc-reference-hero-art {
-    min-height: 315px;
+    min-height: 380px;
   }
-  .dc-reference-hero-photo {
-    height: 390px;
-    max-width: 92%;
-    inset-block-end: -65px;
+  .dc-script-message {
+    top: 58px;
+    width: 30%;
+    inset-inline-end: 2%;
   }
 }
-
-
+@media (max-width: 1050px) {
+  .dc-reference-hero-art {
+    min-height: 360px;
+  }
+  .dc-script-message {
+    top: 50px;
+    width: 28%;
+  }
+  .dc-script-message span,
+  .dc-script-message b {
+    font-size: clamp(24px, 3vw, 36px);
+  }
+}
+html[lang="ar"] .dc-script-message {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-style: normal;
+}
+html[lang="ar"] .dc-script-message span,
+html[lang="ar"] .dc-script-message b {
+  letter-spacing: 0;
+  line-height: 1.18;
+}
+@media (max-width: 760px) {
+  .dc-reference-hero-art {
+    min-height: 320px;
+  }
+  .dc-reference-hero-photo {
+    object-position: center;
+  }
+  .dc-script-message {
+    display: none;
+  }
+}
+@media (max-width: 430px) {
+  .dc-reference-hero-art {
+    min-height: 290px;
+  }
+}
 /* Promo banner correction: clean product art, clear text lanes and no clipped icons. */
 .dc-reference-promo {
   min-width: 0;
@@ -670,209 +687,3 @@ html[dir="rtl"] .dc-truck-box {
 }
 
 
-/* Hero artwork integration: keep the current layout and blend the portrait image into the scene. */
-.dc-reference-hero-art {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  isolation: isolate;
-}
-.dc-reference-hero-photo {
-  position: absolute;
-  z-index: 5;
-  inset-inline-start: 20%;
-  inset-block-start: 50%;
-  inset-block-end: auto;
-  width: auto;
-  height: min(88%, 350px);
-  max-width: 58%;
-  object-fit: contain;
-  object-position: center;
-  transform: translateY(-50%);
-  border-radius: 0;
-  filter: drop-shadow(0 18px 24px rgba(5, 47, 37, .13));
-  -webkit-mask-image: radial-gradient(ellipse 69% 79% at 50% 50%, #000 48%, rgba(0,0,0,.96) 61%, rgba(0,0,0,.68) 76%, transparent 100%);
-  mask-image: radial-gradient(ellipse 69% 79% at 50% 50%, #000 48%, rgba(0,0,0,.96) 61%, rgba(0,0,0,.68) 76%, transparent 100%);
-}
-.dc-script-message {
-  z-index: 8;
-  inset-inline-end: 4%;
-}
-@media (max-width: 1260px) {
-  .dc-reference-hero-photo {
-    inset-inline-start: 15%;
-    height: min(88%, 330px);
-    max-width: 62%;
-  }
-}
-@media (max-width: 1050px) {
-  .dc-reference-hero-photo {
-    inset-inline-start: 18%;
-    height: min(86%, 320px);
-    max-width: 65%;
-  }
-}
-@media (max-width: 760px) {
-  .dc-reference-hero-art {
-    min-height: 340px;
-  }
-  .dc-reference-hero-photo {
-    inset-inline-start: 50%;
-    inset-block-start: 50%;
-    inset-block-end: auto;
-    height: 315px;
-    max-width: 82%;
-    transform: translate(-50%, -50%);
-    -webkit-mask-image: radial-gradient(ellipse 72% 82% at 50% 50%, #000 55%, rgba(0,0,0,.9) 72%, transparent 100%);
-    mask-image: radial-gradient(ellipse 72% 82% at 50% 50%, #000 55%, rgba(0,0,0,.9) 72%, transparent 100%);
-  }
-  html[dir="rtl"] .dc-reference-hero-photo {
-    transform: translate(50%, -50%);
-  }
-}
-@media (max-width: 430px) {
-  .dc-reference-hero-photo {
-    height: 295px;
-    max-width: 88%;
-  }
-}
-
-
-/* Landscape hero composition: full-width art in the right-hand panel, live text remains HTML. */
-.dc-reference-hero-art {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  isolation: isolate;
-}
-.dc-reference-hero-art::before {
-  display: none;
-}
-.dc-reference-hero-art > .dc-hero-orbit,
-.dc-reference-hero-art > .dc-hero-green-wave,
-.dc-reference-hero-art > .dc-hero-gold-wave {
-  display: none;
-}
-.dc-reference-hero-photo {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: center;
-  transform: none;
-  border-radius: 0;
-  filter: none;
-  -webkit-mask-image: none;
-  mask-image: none;
-  pointer-events: none;
-  user-select: none;
-}
-.dc-script-message {
-  z-index: 8;
-  inset-inline-end: 4%;
-  top: 68px;
-}
-@media (max-width: 1260px) {
-  .dc-reference-hero-photo {
-    object-position: center;
-  }
-}
-@media (max-width: 760px) {
-  .dc-reference-hero-art {
-    min-height: 340px;
-  }
-  .dc-reference-hero-photo {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-position: 34% center;
-    transform: none;
-  }
-}
-@media (max-width: 430px) {
-  .dc-reference-hero-art {
-    min-height: 315px;
-  }
-  .dc-reference-hero-photo {
-    object-position: 34% center;
-  }
-}
-
-
-/* Final correction: keep the supplied portrait product artwork intact and blend its edges. */
-.dc-reference-hero-art {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  isolation: isolate;
-}
-.dc-reference-hero-art::before {
-  display: block;
-}
-.dc-reference-hero-art > .dc-hero-orbit,
-.dc-reference-hero-art > .dc-hero-green-wave,
-.dc-reference-hero-art > .dc-hero-gold-wave {
-  display: block;
-}
-.dc-reference-hero-photo {
-  position: absolute;
-  z-index: 5;
-  inset-inline-start: 20%;
-  inset-block-start: 50%;
-  inset-block-end: auto;
-  width: auto;
-  height: min(88%, 350px);
-  max-width: 58%;
-  object-fit: contain;
-  object-position: center;
-  transform: translateY(-50%);
-  filter: drop-shadow(0 18px 24px rgba(5, 47, 37, .13));
-  -webkit-mask-image: radial-gradient(ellipse 69% 79% at 50% 50%, #000 48%, rgba(0,0,0,.96) 61%, rgba(0,0,0,.68) 76%, transparent 100%);
-  mask-image: radial-gradient(ellipse 69% 79% at 50% 50%, #000 48%, rgba(0,0,0,.96) 61%, rgba(0,0,0,.68) 76%, transparent 100%);
-}
-.dc-script-message {
-  z-index: 8;
-  inset-inline-end: 4%;
-}
-@media (max-width: 1260px) {
-  .dc-reference-hero-photo {
-    inset-inline-start: 15%;
-    height: min(88%, 330px);
-    max-width: 62%;
-  }
-}
-@media (max-width: 1050px) {
-  .dc-reference-hero-photo {
-    inset-inline-start: 18%;
-    height: min(86%, 320px);
-    max-width: 65%;
-  }
-}
-@media (max-width: 760px) {
-  .dc-reference-hero-art {
-    min-height: 340px;
-  }
-  .dc-reference-hero-photo {
-    inset-inline-start: 50%;
-    inset-block-start: 50%;
-    inset-block-end: auto;
-    height: 315px;
-    max-width: 82%;
-    transform: translate(-50%, -50%);
-    -webkit-mask-image: radial-gradient(ellipse 72% 82% at 50% 50%, #000 55%, rgba(0,0,0,.9) 72%, transparent 100%);
-    mask-image: radial-gradient(ellipse 72% 82% at 50% 50%, #000 55%, rgba(0,0,0,.9) 72%, transparent 100%);
-  }
-  html[dir="rtl"] .dc-reference-hero-photo {
-    transform: translate(50%, -50%);
-  }
-}
-@media (max-width: 430px) {
-  .dc-reference-hero-photo {
-    height: 295px;
-    max-width: 88%;
-  }
-}
