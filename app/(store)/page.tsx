@@ -229,7 +229,7 @@ export default async function HomePage() {
             <strong>{content.shopNow}<ArrowRight size={14} className="directional-icon" /></strong>
           </span>
           <span className="dc-reference-promo-image dc-promo-product-image">
-            <Image src="/images/products/paracetamol-500.jpg" alt="" fill sizes="31vw" />
+            <Image src="/images/products/multivitamines.jpg" alt="" fill sizes="(max-width: 760px) 45vw, 18vw" />
           </span>
         </Link>
 

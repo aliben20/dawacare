@@ -473,3 +473,198 @@ html[lang="ar"] .dc-script-message b {
     inset-block-end: -65px;
   }
 }
+
+
+/* Promo banner correction: clean product art, clear text lanes and no clipped icons. */
+.dc-reference-promo {
+  min-width: 0;
+}
+.dc-reference-promo-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dc-promo-sale .dc-reference-promo-image {
+  width: 44%;
+  inset-inline-end: 0;
+  inset-block: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50% 0 0 50%;
+  background: radial-gradient(ellipse at 56% 50%, #fff 0%, #f5f5ee 47%, rgba(255,255,255,.08) 74%, transparent 78%);
+}
+.dc-promo-sale .dc-reference-promo-image img {
+  object-fit: contain;
+  object-position: center;
+  padding: 7px;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 10px 13px rgba(0, 32, 23, .16));
+  transform: scale(1.16);
+}
+.dc-promo-sale .dc-reference-promo-copy {
+  width: 58%;
+  padding-inline: 25px 0;
+}
+.dc-promo-sale .dc-reference-promo-copy b {
+  max-width: 215px;
+  font-size: clamp(19px, 1.85vw, 26px);
+  line-height: 1.04;
+}
+.dc-promo-sale .dc-reference-promo-copy > span {
+  max-width: 190px;
+  line-height: 1.35;
+}
+.dc-promo-delivery .dc-reference-promo-copy {
+  width: 58%;
+  max-width: 225px;
+  padding-inline: 24px 0;
+}
+.dc-promo-delivery .dc-reference-promo-copy b {
+  max-width: 190px;
+  font-size: clamp(17px, 1.55vw, 21px);
+  line-height: 1.08;
+  overflow-wrap: normal;
+}
+.dc-promo-delivery .dc-reference-promo-copy > span {
+  max-width: 165px;
+  line-height: 1.35;
+}
+.dc-delivery-truck-art {
+  width: 158px;
+  height: 78px;
+  inset-inline-end: 13px;
+  inset-block-end: 12px;
+}
+.dc-truck-box {
+  width: 88px;
+  height: 53px;
+  inset-inline-start: 0;
+  inset-block-start: 3px;
+  left: auto;
+}
+.dc-truck-cabin {
+  width: 46px;
+  height: 43px;
+  inset-inline-start: 88px;
+  inset-block-start: 13px;
+  left: auto;
+}
+.dc-truck-cabin::after {
+  inset-inline-start: 7px;
+  inset-block-start: 6px;
+  left: auto;
+}
+.dc-truck-wheel {
+  width: 21px;
+  height: 21px;
+  bottom: 1px;
+}
+.dc-wheel-one { inset-inline-start: 19px; left: auto; }
+.dc-wheel-two { inset-inline-start: 106px; left: auto; }
+html[dir="rtl"] .dc-delivery-truck-art {
+  transform: scaleX(-1);
+}
+html[dir="rtl"] .dc-truck-box {
+  transform: scaleX(-1);
+}
+.dc-promo-genuine .dc-reference-promo-copy {
+  width: 60%;
+  max-width: 255px;
+}
+.dc-promo-genuine .dc-reference-promo-copy b {
+  max-width: 195px;
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.08;
+}
+.dc-stethoscope-art {
+  width: 124px;
+  height: 124px;
+  inset-inline-end: 5%;
+  top: 50%;
+  opacity: .72;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.14));
+  transform: translateY(-50%) rotate(-12deg);
+}
+@media (max-width: 1260px) {
+  .dc-promo-sale .dc-reference-promo-copy {
+    width: 59%;
+    padding-inline: 20px 0;
+  }
+  .dc-stethoscope-art {
+    width: 112px;
+    height: 112px;
+  }
+}
+@media (max-width: 1050px) {
+  .dc-delivery-truck-art {
+    transform: scale(.88);
+    transform-origin: bottom right;
+  }
+  html[dir="rtl"] .dc-delivery-truck-art {
+    transform: scaleX(-1) scale(.88);
+    transform-origin: bottom left;
+  }
+}
+@media (max-width: 760px) {
+  .dc-reference-promo {
+    min-height: 148px;
+  }
+  .dc-promo-sale .dc-reference-promo-image {
+    width: 42%;
+    border-radius: 50% 0 0 50%;
+  }
+  .dc-promo-sale .dc-reference-promo-copy {
+    width: 64%;
+    padding-inline-start: 20px;
+  }
+  .dc-promo-delivery .dc-reference-promo-copy {
+    width: 62%;
+    max-width: 250px;
+  }
+  .dc-delivery-truck-art {
+    width: 158px;
+    transform: scale(.86);
+    transform-origin: bottom right;
+  }
+  html[dir="rtl"] .dc-delivery-truck-art {
+    transform: scaleX(-1) scale(.86);
+    transform-origin: bottom left;
+  }
+  .dc-promo-genuine .dc-reference-promo-copy {
+    width: 68%;
+  }
+  .dc-stethoscope-art {
+    width: 118px;
+    height: 118px;
+    inset-inline-end: 3%;
+  }
+}
+@media (max-width: 430px) {
+  .dc-promo-sale .dc-reference-promo-copy {
+    width: 66%;
+    padding-inline-start: 18px;
+  }
+  .dc-promo-sale .dc-reference-promo-copy b {
+    font-size: 22px;
+  }
+  .dc-promo-delivery .dc-reference-promo-copy {
+    width: 66%;
+    padding-inline-start: 18px;
+  }
+  .dc-delivery-truck-art {
+    transform: scale(.72);
+    transform-origin: bottom right;
+  }
+  html[dir="rtl"] .dc-delivery-truck-art {
+    transform: scaleX(-1) scale(.72);
+    transform-origin: bottom left;
+  }
+  .dc-promo-genuine .dc-reference-promo-copy {
+    width: 70%;
+  }
+  .dc-stethoscope-art {
+    width: 104px;
+    height: 104px;
+    opacity: .6;
+  }
+}
