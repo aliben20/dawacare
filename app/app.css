@@ -591,14 +591,16 @@ summary:focus-visible {
 }
 .product-stock {
   position: absolute;
-  inset-block-start: 10px;
+  inset-block-end: 10px;
   inset-inline-start: 10px;
   background: #ffffffed;
   border: 1px solid #e8e4da;
-  padding: 4px 7px;
+  border-radius: 999px;
+  padding: 4px 9px;
   font-size: 8px;
   letter-spacing: 0.3px;
   color: #5e695f;
+  backdrop-filter: blur(6px);
 }
 .product-stock.low {
   color: var(--dc-danger);
