@@ -6,9 +6,11 @@ function safeJson(value: unknown) {
 }
 
 export function StorefrontStructuredData({
-  settings
+  settings,
+  nonce
 }: {
   settings: PublicSettings;
+  nonce?: string;
 }) {
   const contactPoint = settings.supportPhone
     ? {
@@ -40,6 +42,7 @@ export function StorefrontStructuredData({
 
   return (
     <script
+      nonce={nonce}
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: safeJson(data) }}
     />

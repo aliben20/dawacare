@@ -9,12 +9,14 @@ export function ProductStructuredData({
   product,
   name,
   description,
-  locale
+  locale,
+  nonce
 }: {
   product: StorefrontProduct;
   name: string;
   description: string;
   locale: Locale;
+  nonce?: string;
 }) {
   const image = product.image_url
     ? product.image_url.startsWith("http")
@@ -48,6 +50,7 @@ export function ProductStructuredData({
 
   return (
     <script
+      nonce={nonce}
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: safeJson(data) }}
     />

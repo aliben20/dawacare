@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ChevronRight, Info, PackageSearch, Pill, ShieldCheck, Truck } from "lucide-react";
 
@@ -55,8 +56,11 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const { locale, t } = await getDictionary();
-  const result = await getStorefrontProduct(slug);
+  const [{ locale, t }, headerStore, result] = await Promise.all([
+    getDictionary(),
+    headers(),
+    getStorefrontProduct(slug)
+  ]);
 
   if (result.status === "unconfigured" || result.status === "error") {
     return (
@@ -87,6 +91,7 @@ export default async function ProductPage({
   const related = await getRelatedProducts(product.category_slug, product.id);
   const breadcrumbLabel =
     locale === "ar" ? "مسار التصفح" : locale === "en" ? "Breadcrumb" : "Fil d’Ariane";
+  const nonce = headerStore.get("x-nonce") ?? undefined;
 
   return (
     <>
@@ -95,6 +100,7 @@ export default async function ProductPage({
         name={name}
         description={shortDescription || description}
         locale={locale}
+        nonce={nonce}
       />
       <div className="store-container">
         <nav className="breadcrumbs" aria-label={breadcrumbLabel}>
