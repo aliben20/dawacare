@@ -41,6 +41,7 @@ export default async function ShopPage({
   const query = asString(params.q);
   const category = asString(params.category, 80);
   const inStock = asString(params.stock, 4) === "1";
+  const offersOnly = asString(params.featured, 5) === "true";
   const minPrice = asPrice(params.minPrice);
   const maxPrice = asPrice(params.maxPrice);
   const sortParam = asString(params.sort, 20);
@@ -53,6 +54,7 @@ export default async function ShopPage({
     searchStorefrontProducts({
       search: query || undefined,
       categorySlug: category || undefined,
+      featured: offersOnly || undefined,
       inStock: inStock || undefined,
       minPrice,
       maxPrice,
@@ -73,6 +75,7 @@ export default async function ShopPage({
     const values: Record<string, string | number | boolean | undefined> = {
       q: query || undefined,
       category: category || undefined,
+      featured: offersOnly ? "true" : undefined,
       stock: inStock ? "1" : undefined,
       minPrice,
       maxPrice,
@@ -91,7 +94,17 @@ export default async function ShopPage({
   const total = productsResult.status === "ok" ? productsResult.data.total : 0;
   const products = productsResult.status === "ok" ? productsResult.data.products : [];
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const hasFilters = Boolean(query || category || inStock || minPrice || maxPrice);
+  const hasFilters = Boolean(query || category || offersOnly || inStock || minPrice || maxPrice);
+  const pageTitle = activeCategory
+    ? localizeField(activeCategory, "name", locale)
+    : offersOnly
+      ? copy.shop.offersTitle
+      : t.shop.title;
+  const pageBody = activeCategory
+    ? localizeField(activeCategory, "description", locale) || t.shop.body
+    : offersOnly
+      ? copy.shop.offersBody
+      : t.shop.body;
   const activeSortLabel =
     sort === "newest"
       ? copy.shop.sortNewest
@@ -107,12 +120,8 @@ export default async function ShopPage({
         <div className="eyebrow">
           <span aria-hidden="true" /> {t.shop.eyebrow}
         </div>
-        <h1>{activeCategory ? localizeField(activeCategory, "name", locale) : t.shop.title}</h1>
-        <p>
-          {activeCategory
-            ? localizeField(activeCategory, "description", locale) || t.shop.body
-            : t.shop.body}
-        </p>
+        <h1>{pageTitle}</h1>
+        <p>{pageBody}</p>
       </div>
 
       <div className="store-container">
@@ -132,6 +141,7 @@ export default async function ShopPage({
             />
           </div>
           {category ? <input type="hidden" name="category" value={category} /> : null}
+          {offersOnly ? <input type="hidden" name="featured" value="true" /> : null}
           {inStock ? <input type="hidden" name="stock" value="1" /> : null}
           {minPrice !== undefined ? (
             <input type="hidden" name="minPrice" value={String(minPrice)} />
@@ -148,6 +158,7 @@ export default async function ShopPage({
         <form action="/shop" method="get" className="shop-layout">
           {query ? <input type="hidden" name="q" value={query} /> : null}
           {category ? <input type="hidden" name="category" value={category} /> : null}
+          {offersOnly ? <input type="hidden" name="featured" value="true" /> : null}
 
           <details className="shop-filter-details" open>
             <summary>

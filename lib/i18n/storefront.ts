@@ -161,6 +161,8 @@ export interface StorefrontCopy {
     editorial3Cta: string;
   };
   shop: {
+    offersTitle: string;
+    offersBody: string;
     filters: string;
     sort: string;
     sortFeatured: string;
@@ -419,6 +421,9 @@ const fr: StorefrontCopy = {
     editorial3Cta: "Découvrir l’hygiène"
   },
   shop: {
+    offersTitle: "Offres & sélection",
+    offersBody:
+      "Retrouvez les produits mis en avant par la pharmacie, tant que les stocks le permettent.",
     filters: "Filtrer",
     sort: "Trier par",
     sortFeatured: "Sélection",
@@ -688,6 +693,8 @@ const ar: StorefrontCopy = {
     editorial3Cta: "اكتشف النظافة"
   },
   shop: {
+    offersTitle: "عروض واختيارات",
+    offersBody: "تعرّف على المنتجات التي اختارتها الصيدلية، حسب توفر المخزون.",
     filters: "تصفية",
     sort: "ترتيب حسب",
     sortFeatured: "اختيار",
@@ -955,6 +962,9 @@ const en: StorefrontCopy = {
     editorial3Cta: "Discover hygiene"
   },
   shop: {
+    offersTitle: "Offers & selection",
+    offersBody:
+      "Explore the products the pharmacy has chosen to highlight, while stock lasts.",
     filters: "Filter",
     sort: "Sort by",
     sortFeatured: "Selection",

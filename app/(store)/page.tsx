@@ -41,6 +41,33 @@ const categoryVisuals = [
   { slug: "hygiene", Icon: ShieldCheck }
 ];
 
+const categoryLabels: Record<Locale, Record<string, string>> = {
+  fr: {
+    medicaments: "Médicaments",
+    "soins-visage": "Soins visage",
+    "bebe-maman": "Bébé & Maman",
+    complements: "Compléments",
+    "materiel-medical": "Matériel médical",
+    hygiene: "Hygiène"
+  },
+  ar: {
+    medicaments: "الأدوية",
+    "soins-visage": "العناية بالبشرة",
+    "bebe-maman": "الأم والطفل",
+    complements: "المكملات",
+    "materiel-medical": "الأجهزة الطبية",
+    hygiene: "النظافة"
+  },
+  en: {
+    medicaments: "Medicines",
+    "soins-visage": "Skincare",
+    "bebe-maman": "Baby & Mom",
+    complements: "Supplements",
+    "materiel-medical": "Medical Devices",
+    hygiene: "Hygiene"
+  }
+};
+
 const pageCopy: Record<Locale, {
   heroEyebrow: string;
   heroTitle: string;
@@ -225,8 +252,8 @@ export default async function HomePage() {
           <Image
             src="/images/dawacare-home-hero-wide.webp"
             alt=""
-            width={600}
-            height={338}
+            width={2400}
+            height={1200}
             priority
             className="dc-reference-hero-photo"
           />
@@ -236,14 +263,16 @@ export default async function HomePage() {
             <i />
           </div>
           <div className="dc-slider-dots"><i /><i /><i /></div>
-          <div className="dc-slider-arrows"><button type="button" aria-label={copy.common.previous}><ArrowLeft size={17} /></button><button type="button" aria-label={copy.common.next}><ArrowRight size={17} /></button></div>
+          <div className="dc-slider-arrows" aria-hidden="true"><span className="dc-slider-arrow"><ArrowLeft size={17} /></span><span className="dc-slider-arrow"><ArrowRight size={17} /></span></div>
         </div>
       </section>
 
       <nav className="dc-reference-categories" aria-label={copy.home.categoriesTitle}>
         {categoryVisuals.map(({ slug, Icon }, index) => {
           const category = categories.find((item) => item.slug === slug);
-          const label = category ? localizeField(category, "name", locale) : content.categories[index];
+          const label = category
+            ? categoryLabels[locale][slug] ?? localizeField(category, "name", locale)
+            : content.categories[index];
           return (
             <Link href={`/category/${slug}`} key={slug}>
               <Icon size={28} strokeWidth={1.8} aria-hidden="true" />
@@ -261,8 +290,9 @@ export default async function HomePage() {
             <span>{content.saleBody}</span>
             <strong>{content.shopNow}<ArrowRight size={14} className="directional-icon" /></strong>
           </span>
-          <span className="dc-reference-promo-image dc-promo-product-image">
-            <Image src="/images/products/multivitamines.jpg" alt="" fill sizes="(max-width: 760px) 45vw, 18vw" />
+          <span className="dc-reference-promo-image dc-promo-sale-art">
+            <Image src="/images/promo-sale.webp" alt="" fill sizes="(max-width: 760px) 45vw, 18vw" className="dc-promo-art-desktop" />
+            <Image src="/images/promo-sale-mobile.webp" alt="" fill sizes="45vw" className="dc-promo-art-mobile" />
           </span>
         </Link>
 
@@ -272,11 +302,9 @@ export default async function HomePage() {
             <b>{content.deliveryTitle}</b>
             <span>{content.deliveryBody}</span>
           </span>
-          <span className="dc-delivery-truck-art" aria-hidden="true">
-            <i className="dc-truck-box"><HeartPulse size={23} /><b>DAWACARE</b></i>
-            <i className="dc-truck-cabin" />
-            <i className="dc-truck-wheel dc-wheel-one" />
-            <i className="dc-truck-wheel dc-wheel-two" />
+          <span className="dc-reference-promo-image dc-promo-delivery-art">
+            <Image src="/images/promo-delivery.webp" alt="" fill sizes="(max-width: 760px) 45vw, 18vw" className="dc-promo-art-desktop" />
+            <Image src="/images/promo-delivery-mobile.webp" alt="" fill sizes="45vw" className="dc-promo-art-mobile" />
           </span>
         </Link>
 
@@ -287,47 +315,11 @@ export default async function HomePage() {
             <span>{content.genuineBody}</span>
             <strong>{content.learnMore}<ArrowRight size={14} className="directional-icon" /></strong>
           </span>
-          <Stethoscope className="dc-stethoscope-art" size={166} strokeWidth={1.25} aria-hidden="true" />
+          <span className="dc-reference-promo-image dc-promo-genuine-art">
+            <Image src="/images/promo-genuine.webp" alt="" fill sizes="(max-width: 760px) 45vw, 18vw" className="dc-promo-art-desktop" />
+            <Image src="/images/promo-genuine-mobile.webp" alt="" fill sizes="45vw" className="dc-promo-art-mobile" />
+          </span>
         </Link>
-      </section>
-
-      <section className="dc-home-departments" aria-labelledby="dc-home-departments-title">
-        <div className="dc-home-section-heading">
-          <div>
-            <span className="dc-home-eyebrow">DAWACARE</span>
-            <h2 id="dc-home-departments-title">{content.departmentsTitle}</h2>
-            <p>{content.departmentsBody}</p>
-          </div>
-          <Link href="/shop">{content.viewAll}<ArrowRight size={18} className="directional-icon" /></Link>
-        </div>
-        <div className="dc-home-department-grid">
-          {categories.map((category) => {
-            const visual = categoryVisuals.find((item) => item.slug === category.slug);
-            const Icon = visual?.Icon ?? Pill;
-            const label = localizeField(category, "name", locale);
-            const description = localizeField(category, "description", locale);
-            const imageUrl = typeof category.image_url === "string" && category.image_url.startsWith("/")
-              ? category.image_url
-              : null;
-            return (
-              <Link href={`/category/${category.slug}`} className="dc-home-department-card" key={category.id}>
-                <span className="dc-home-department-image">
-                  {imageUrl ? (
-                    <Image src={imageUrl} alt="" fill sizes="(max-width: 650px) 50vw, (max-width: 1100px) 33vw, 20vw" />
-                  ) : (
-                    <Icon size={42} strokeWidth={1.35} aria-hidden="true" />
-                  )}
-                  <i aria-hidden="true" />
-                </span>
-                <span className="dc-home-department-copy">
-                  <b>{label}</b>
-                  <small>{description}</small>
-                </span>
-                <ArrowRight size={18} className="dc-home-department-arrow directional-icon" aria-hidden="true" />
-              </Link>
-            );
-          })}
-        </div>
       </section>
 
       <section className="dc-reference-products">

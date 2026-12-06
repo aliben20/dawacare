@@ -1,4 +1,11 @@
 /* Screenshot-led DawaCare homepage. Scoped classes avoid changing shop, cart, auth or checkout. */
+@font-face {
+  font-family: "Great Vibes";
+  src: url("/fonts/great-vibes.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 :root {
   --dc-ref-green: #00543d;
   --dc-ref-green-dark: #003d2d;
@@ -1025,4 +1032,191 @@ html[dir="rtl"] .dc-home-department-card:hover .dc-home-department-arrow { trans
   .dc-reference-products .product-card { transition: none; }
   .dc-reference-products .product-card:hover .product-media img,
   .dc-home-department-card:hover .dc-home-department-image img { transform: none; }
+}
+
+/* -------------------------------------------------------------------------
+   Reference viewport alignment.
+   The 1648x900 design uses a 40px utility bar, 84px main header, 55px nav,
+   a 400px hero, a 78px category strip and 140px promotional banners so the
+   best-seller heading lands inside the first screen. These rules sit last on
+   purpose: they reconcile the richer storefront additions with the reference.
+   ------------------------------------------------------------------------- */
+@media (min-width: 761px) {
+  .dc-home-departments { display: none; }
+
+  .announcement { height: 40px; min-height: 40px; }
+  .announcement-inner,
+  .dc-announcement-grid { height: 40px; min-height: 40px; padding-block: 0; }
+
+  .dc-reference-hero-copy { padding-block: 28px 20px; }
+  .dc-reference-benefits { margin-top: 24px; }
+}
+
+@media (min-width: 761px) and (max-width: 1399px) {
+  .dc-reference-hero { min-height: 430px; height: 430px; }
+  .dc-reference-hero-copy { padding-block: 30px 22px; }
+  .dc-reference-categories { min-height: 84px; margin-block: 10px 12px; }
+  .dc-reference-promo { min-height: 148px; height: 148px; }
+  .dc-reference-products { padding-block: 22px 54px; }
+}
+
+@media (min-width: 1400px) {
+  .dc-reference-hero {
+    min-height: 400px;
+    height: 400px;
+    grid-template-columns: minmax(0, 51%) minmax(0, 49%);
+  }
+  .dc-reference-hero-copy { padding-block: 26px 18px; width: min(720px, 100%); }
+  .dc-reference-kicker { font-size: 11px; }
+  .dc-reference-hero h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(46px, 3.45vw, 57px);
+    line-height: 1.02;
+    letter-spacing: -2.8px;
+  }
+  .dc-reference-hero-copy > p {
+    max-width: 590px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .dc-reference-actions { margin-top: 18px; }
+  .dc-reference-primary,
+  .dc-reference-secondary { min-height: 44px; padding-inline: 26px; font-size: 12px; }
+  .dc-reference-benefits { margin-top: 22px; }
+  .dc-reference-benefits b { font-size: 10.5px; }
+
+  .dc-reference-categories {
+    min-height: 78px;
+    margin-block: 10px 12px;
+    padding-block: 4px;
+  }
+  .dc-reference-categories a { gap: 7px; }
+  .dc-reference-categories a svg { width: 28px; height: 28px; }
+  .dc-reference-categories span { max-width: 210px; font-size: 11px; }
+
+  .dc-reference-promos { gap: 12px; }
+  .dc-reference-promo { min-height: 140px; height: 140px; }
+  .dc-reference-promo-copy { padding-block: 14px 12px; }
+  .dc-reference-promo-copy small { font-size: 14px; }
+  .dc-reference-promo-copy b { font-size: 23px; }
+  .dc-reference-promo-copy > span { margin-top: 6px; font-size: 10.5px; }
+  .dc-reference-promo-copy strong { margin-top: 10px; min-height: 26px; }
+  .dc-promo-delivery .dc-reference-promo-copy small { font-size: 10px; padding-block: 6px; }
+  .dc-promo-delivery .dc-reference-promo-copy b { margin-top: 9px; font-size: 20px; }
+  .dc-promo-genuine .dc-reference-promo-copy b { font-size: 20px; }
+
+  .dc-reference-products { padding-block: 18px 54px; }
+  .dc-reference-products-heading { margin-bottom: 16px; }
+  .dc-reference-products-heading h2 { font-size: 26px; }
+}
+
+/* Elegant script for the hero message (the previous fallback looked generic). */
+.dc-script-message {
+  top: 50px;
+  inset-inline-end: 2.5%;
+  width: 34%;
+  max-width: 310px;
+  transform: rotate(-3deg);
+  font-family: "Great Vibes", "Segoe Script", cursive;
+  font-style: normal;
+  letter-spacing: 0;
+}
+.dc-script-message span,
+.dc-script-message b {
+  font-size: clamp(32px, 2.85vw, 49px);
+  line-height: 0.9;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.dc-script-message i {
+  width: 64%;
+  height: 8px;
+  margin-top: 13px;
+  border-top: 3px solid var(--dc-ref-gold);
+}
+html[lang="ar"] .dc-script-message {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-style: normal;
+  transform: none;
+}
+html[lang="ar"] .dc-script-message span,
+html[lang="ar"] .dc-script-message b {
+  font-size: clamp(24px, 2.2vw, 36px);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+/* The arrows are a visual cue from the reference, not controls. */
+.dc-slider-arrows .dc-slider-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--dc-ref-green);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 12px rgba(0, 61, 45, 0.14);
+}
+
+/* Promo artwork from the supplied banner set. The photos replace the earlier
+   illustrated truck and stethoscope, and fade into each card background. */
+.dc-reference-promo-image {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 16%);
+}
+html[dir="rtl"] .dc-reference-promo-image {
+  -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 16%);
+  mask-image: linear-gradient(270deg, transparent 0, #000 16%);
+}
+.dc-reference-promo-image img {
+  object-fit: cover;
+  mix-blend-mode: normal;
+  filter: saturate(1.02);
+}
+.dc-promo-sale-art { width: 52%; }
+.dc-promo-sale-art img { object-position: 58% 50%; }
+.dc-promo-delivery-art {
+  width: 55%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 8%);
+}
+html[dir="rtl"] .dc-promo-delivery-art {
+  -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 8%);
+  mask-image: linear-gradient(270deg, transparent 0, #000 8%);
+}
+.dc-promo-delivery-art img { object-position: 40% 50%; }
+.dc-promo-genuine-art { width: 44%; }
+.dc-promo-genuine-art img { object-position: 52% 50%; }
+.dc-promo-art-mobile { display: none; }
+
+@media (min-width: 1400px) {
+  .announcement,
+  .announcement-inner,
+  .dc-announcement-grid { font-size: 11.5px; }
+}
+
+/* The global mobile reset hides every announcement span; the preview notice
+   must stay readable because it is the demo disclosure. */
+@media (max-width: 1050px) {
+  .announcement .dc-announcement-delivery span { display: inline; }
+}
+
+@media (max-width: 760px) {
+  .dc-script-message { transform: none; }
+  .dc-promo-art-desktop { display: none; }
+  .dc-promo-art-mobile { display: block; }
+  .dc-reference-promo-image {
+    top: auto;
+    bottom: 12px;
+    inset-inline-end: 12px;
+    height: auto;
+    border-radius: 8px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .dc-promo-sale-art { width: 46%; aspect-ratio: 530 / 248; }
+  .dc-promo-delivery-art { width: 54%; aspect-ratio: 660 / 192; }
+  .dc-promo-genuine-art { width: 48%; aspect-ratio: 500 / 196; }
+  .dc-promo-art-mobile img { object-position: 50% 50%; }
 }
