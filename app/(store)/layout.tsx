@@ -51,6 +51,7 @@ export default async function StoreLayout({
           signedIn={Boolean(viewer.user)}
           isStaff={Boolean(viewer.staff?.is_active)}
           announcement={settings.announcements[locale]}
+          preview={settingsResult.status === "unconfigured"}
           categories={categories}
           wilayas={wilayas}
         />

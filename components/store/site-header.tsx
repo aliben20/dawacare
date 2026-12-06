@@ -31,9 +31,13 @@ function categoryName(category: StorefrontCategory, locale: Locale) {
       : category.name_fr;
 }
 
-const topCopy: Record<Locale, { delivery: string; priority: string; help: string; track: string; about: string }> = {
+const topCopy: Record<
+  Locale,
+  { delivery: string; preview: string; priority: string; help: string; track: string; about: string }
+> = {
   fr: {
     delivery: "Livraison offerte en Algérie dès 3000 DA",
+    preview: "Aperçu local · catalogue de démonstration",
     priority: "Votre santé, notre priorité",
     help: "Aide",
     track: "Suivre ma commande",
@@ -41,6 +45,7 @@ const topCopy: Record<Locale, { delivery: string; priority: string; help: string
   },
   ar: {
     delivery: "توصيل مجاني عبر الجزائر للطلبات فوق 3000 دج",
+    preview: "معاينة محلية · كتالوج تجريبي",
     priority: "صحتكم، أولويتنا",
     help: "مساعدة",
     track: "تتبع الطلب",
@@ -48,6 +53,7 @@ const topCopy: Record<Locale, { delivery: string; priority: string; help: string
   },
   en: {
     delivery: "Free delivery across Algeria for orders over 3000 DA",
+    preview: "Local preview · demonstration catalogue",
     priority: "Your health, our priority",
     help: "Help",
     track: "Track Order",
@@ -68,6 +74,7 @@ export function SiteHeader({
   signedIn,
   isStaff,
   announcement,
+  preview,
   categories,
   wilayas
 }: {
@@ -77,6 +84,7 @@ export function SiteHeader({
   signedIn: boolean;
   isStaff: boolean;
   announcement: string;
+  preview: boolean;
   categories: StorefrontCategory[];
   wilayas: Wilaya[];
 }) {
@@ -88,12 +96,12 @@ export function SiteHeader({
       <div className="announcement">
         <div className="announcement-inner dc-announcement-grid">
           <p className="dc-announcement-delivery">
-            <Truck size={14} aria-hidden="true" />
-            <span>{utility.delivery}</span>
+            {preview ? <Info size={14} aria-hidden="true" /> : <Truck size={14} aria-hidden="true" />}
+            <span>{preview ? utility.preview : utility.delivery}</span>
           </p>
           <p className="dc-announcement-priority">
             <Heart size={13} fill="currentColor" aria-hidden="true" />
-            <span>{announcement || utility.priority}</span>
+            <span>{preview ? utility.priority : announcement || utility.priority}</span>
           </p>
           <nav className="dc-utility-links" aria-label={utility.help}>
             <Link href="/contact">{utility.help}</Link>
@@ -115,7 +123,7 @@ export function SiteHeader({
             />
             <Brand />
 
-            <LocationPicker wilayas={wilayas} locale={locale} copy={copy} />
+            <LocationPicker wilayas={wilayas} locale={locale} copy={copy} preview={preview} />
 
             <form className="header-search" action="/shop" method="get" role="search">
               <label className="sr-only" htmlFor="header-search-category">

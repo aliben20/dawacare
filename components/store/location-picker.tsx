@@ -18,11 +18,13 @@ export const WILAYA_STORAGE_KEY = "dawacare_wilaya_v1";
 export function LocationPicker({
   wilayas,
   locale,
-  copy
+  copy,
+  preview = false
 }: {
   wilayas: Wilaya[];
   locale: Locale;
   copy: StorefrontCopy;
+  preview?: boolean;
 }) {
   const [selected, setSelected] = useState<number | null>(null);
   const synced = useSyncExternalStore(
@@ -49,7 +51,10 @@ export function LocationPicker({
     () => null
   );
 
-  const displaySelected = selected ?? synced;
+  // The preview catalogue is centred on Algiers; show that as the starting
+  // location until the visitor actively picks another wilaya.
+  const previewDefault = preview && wilayas.some((wilaya) => wilaya.code === 16) ? 16 : null;
+  const displaySelected = selected ?? synced ?? previewDefault;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
